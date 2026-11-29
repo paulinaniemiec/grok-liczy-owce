@@ -34,7 +34,7 @@ for c in cards:
     if not num or not vid:
         continue  # odcinek jeszcze bez linku
     m, s = re.search(r'class="dur">(\d+):(\d+)<', c).groups()
-    game = re.search(r'href="gra\.html#(\w+)"[^>]*>.*?Zagraj: ([^<]+)</a>', c)
+    game = re.search(r'href="gra\.html(?:\?v=[0-9a-f]+)?#(\w+)"[^>]*>.*?Zagraj: ([^<]+)</a>', c)
     eps.append(dict(
         n=int(num.group(1)), id=vid.group(1),
         title=text(re.search(r"<h3>(.*?)</h3>", c).group(1)),
@@ -195,3 +195,17 @@ L += [
 ]
 open(os.path.join(ROOT, "strona", "llms.txt"), "w").write("\n".join(L))
 print(f"{len(eps)} odcinków → JSON-LD w index.html, {sum(1 for e in eps if e['t'])} podstron tematycznych, sitemap.xml, llms.txt")
+
+# ---- wersja gry w linkach ----
+# Przeglądarki trzymają starą gra.html w pamięci: link do nowego pastwiska (gra.html#trapez) otwierał wtedy
+# starą grę, która nie zna tego pastwiska, i wracał na mapę. ?v=<skrót treści gra.html> wymusza nową wersję.
+import glob, hashlib
+GRA_V = hashlib.md5(open(GRA, "rb").read()).hexdigest()[:8]
+for p in glob.glob(os.path.join(ROOT, "strona", "**", "*.html"), recursive=True):
+    if os.path.samefile(p, GRA):
+        continue
+    s = open(p, encoding="utf-8").read()
+    s2 = re.sub(r'(href="(?:\.\./|/)?gra\.html)(?:\?v=[0-9a-f]+)?(?=[#"])', rf"\1?v={GRA_V}", s)
+    if s2 != s:
+        open(p, "w", encoding="utf-8").write(s2)
+print(f"gra.html?v={GRA_V} w linkach do gry")
