@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="swieta.js"></script>
 <title>Grok liczy owce · matematyka klasa 4 i 5 w animowanych filmikach</title>
 <meta name="description" content="Darmowe animowane filmiki z matematyki dla klas 4–5: od liczb naturalnych po równoległoboki i trapezy. Odcinki po 5 minut, zagadki i gra.">
 <link rel="canonical" href="https://grokliczyowce.pl/">
@@ -108,6 +109,24 @@ a { color: inherit }
   opacity: 0; transform: translateY(8px) scale(.9); transition: .2s; pointer-events: none; z-index: 4 }
 .bubble::after { content: ""; position: absolute; left: 26px; bottom: -13px; width: 18px; height: 18px; background: #fff; border: solid var(--ink); border-width: 0 3px 3px 0; rotate: 45deg }
 .bubble.on { opacity: 1; transform: none }
+
+/* ---------- zima (1 grudnia – 6 stycznia, klasa ustawiana przez swieta.js) ---------- */
+html.swieta .hero { background: linear-gradient(#8fb0d6, #e4edf7 78%) }
+html.swieta .cloud { display: none }
+html.swieta .clouds { z-index: 4 }
+html.swieta .clouds::before, html.swieta .clouds::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(circle at 30px 40px, #fff 3px, transparent 4px), radial-gradient(circle at 150px 110px, #fff 2.5px, transparent 3.5px),
+    radial-gradient(circle at 90px 170px, #fff 3.5px, transparent 4.5px), radial-gradient(circle at 200px 20px, #fff 2px, transparent 3px);
+  background-size: 240px 240px; animation: snieg 14s linear infinite; opacity: .95 }
+html.swieta .clouds::after { background-size: 170px 170px; animation-duration: 9s; opacity: .7; filter: blur(.6px) }
+@keyframes snieg { from { background-position: 0 0 } to { background-position: 60px 240px } }
+html.swieta .clouds::after { animation-name: snieg2 }
+@keyframes snieg2 { from { background-position: 0 0 } to { background-position: -40px 170px } }
+html.swieta .meadow path:nth-child(1) { fill: #f3f7fc }
+html.swieta .meadow path:nth-child(2) { fill: #e3ecf6 }
+html.swieta .meadow path:nth-child(3) { fill: #fff }
+html.swieta .meadow::after { opacity: 0 }
+@media (prefers-reduced-motion: reduce) { html.swieta .clouds::before, html.swieta .clouds::after { animation: none } }
 .hint { position: absolute; z-index: 3; left: max(23vw, calc(50% - 380px)); bottom: 112px; font: 800 15px/1.2 var(--body); color: var(--ink);
   background: #ffffffc0; padding: 5px 12px; border-radius: 999px; rotate: -3deg }
 
@@ -609,107 +628,107 @@ footer .sub { margin: 0 auto 30px; color: #c7cbef }
       <div class="ep has-game" data-klasa="4">
         <div class="thumb"><img src="img/odc-01.jpg" alt="Odcinek 1: Liczby naturalne – miniaturka filmu" loading="lazy" width="800" height="450"><span class="dur">4:22</span></div>
         <div class="ep-body"><span class="ep-num"><b>#1</b><span class="k4">Klasa 4</span></span><h3><a href="liczby-naturalne/">Liczby naturalne</a></h3>
-        <p>Grok nie zna liczb. Skąd się wzięło liczenie, po co nam setki i dlaczego zero to wielki wynalazek.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=NEiQK3w0GOs" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=895d26b2#porownaj"><img src="img/owca.png" alt="">Zagraj: Która większa?</a></div></div>
+        <p>Grok nie zna liczb. Skąd się wzięło liczenie, po co nam setki i dlaczego zero to wielki wynalazek.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=NEiQK3w0GOs" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=e442c298#porownaj"><img src="img/owca.png" alt="">Zagraj: Która większa?</a></div></div>
       </div>
       <div class="ep has-game" data-klasa="5">
         <div class="thumb"><img src="img/odc-02.jpg" alt="Odcinek 2: Cechy podzielności – miniaturka filmu" loading="lazy" width="800" height="450"><span class="dur">7:25</span></div>
         <div class="ep-body"><span class="ep-num"><b>#2</b><span class="k5">Klasa 5</span></span><h3><a href="cechy-podzielnosci/">Cechy podzielności</a></h3>
-        <p>Jak sprawdzić, czy liczba dzieli się przez 2, 3, 4, 5, 9 albo 10, bez liczenia wszystkiego od początku.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=ClVDgk-Ps1E" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=895d26b2#zagrody"><img src="img/owca.png" alt="">Zagraj: Zagrody</a></div></div>
+        <p>Jak sprawdzić, czy liczba dzieli się przez 2, 3, 4, 5, 9 albo 10, bez liczenia wszystkiego od początku.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=ClVDgk-Ps1E" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=e442c298#zagrody"><img src="img/owca.png" alt="">Zagraj: Zagrody</a></div></div>
       </div>
       <div class="ep has-game" data-klasa="5">
         <div class="thumb"><img src="img/odc-03.jpg" alt="Odcinek 3: Liczby pierwsze i złożone – miniaturka filmu" loading="lazy" width="800" height="450"><span class="dur">5:21</span></div>
         <div class="ep-body"><span class="ep-num"><b>#3</b><span class="k5">Klasa 5</span></span><h3><a href="liczby-pierwsze-i-zlozone/">Liczby pierwsze i złożone</a></h3>
-        <p>Siedem owiec nie chce stanąć w równych rzędach. Dzielniki, liczby pierwsze i drzewko czynników.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=axhkUmy1AgY" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=895d26b2#prostokat"><img src="img/owca.png" alt="">Zagraj: Stado w prostokąt</a></div></div>
+        <p>Siedem owiec nie chce stanąć w równych rzędach. Dzielniki, liczby pierwsze i drzewko czynników.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=axhkUmy1AgY" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=e442c298#prostokat"><img src="img/owca.png" alt="">Zagraj: Stado w prostokąt</a></div></div>
       </div>
       <div class="ep has-game" data-klasa="5">
         <div class="thumb"><img src="img/odc-04.jpg" alt="Odcinek 4: Dzielenie pisemne – miniaturka filmu" loading="lazy" width="800" height="450"><span class="dur">5:03</span></div>
         <div class="ep-body"><span class="ep-num"><b>#4</b><span class="k5">Klasa 5</span></span><h3><a href="dzielenie-pisemne/">Dzielenie pisemne</a></h3>
-        <p>852 snopki siana do trzech zagród. Dzielenie pisemne krok po kroku, z resztą i przez liczbę dwucyfrową.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=GWMigBTXm8A" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=895d26b2#snopki"><img src="img/owca.png" alt="">Zagraj: Snopki dla zagród</a></div></div>
+        <p>852 snopki siana do trzech zagród. Dzielenie pisemne krok po kroku, z resztą i przez liczbę dwucyfrową.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=GWMigBTXm8A" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=e442c298#snopki"><img src="img/owca.png" alt="">Zagraj: Snopki dla zagród</a></div></div>
       </div>
       <div class="ep has-game" data-klasa="4">
         <div class="thumb"><img src="img/odc-05.jpg" alt="Odcinek 5: Oś liczbowa – miniaturka filmu" loading="lazy" width="800" height="450"><span class="dur">5:26</span></div>
         <div class="ep-body"><span class="ep-num"><b>#5</b><span class="k4">Klasa 4</span></span><h3><a href="os-liczbowa/">Oś liczbowa</a></h3>
-        <p>Owce przy płocie to prawie oś liczbowa. Jednostka, równe odstępy i liczby schowane pod literami.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=RIXLuf781SQ" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=895d26b2#os"><img src="img/owca.png" alt="">Zagraj: Owca na osi</a></div></div>
+        <p>Owce przy płocie to prawie oś liczbowa. Jednostka, równe odstępy i liczby schowane pod literami.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=RIXLuf781SQ" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=e442c298#os"><img src="img/owca.png" alt="">Zagraj: Owca na osi</a></div></div>
       </div>
       <div class="ep has-game" data-klasa="4">
         <div class="thumb"><img src="img/odc-06.jpg" alt="Odcinek 6: Dodawanie i odejmowanie – miniaturka filmu" loading="lazy" width="800" height="450"><span class="dur">3:47</span></div>
         <div class="ep-body"><span class="ep-num"><b>#6</b><span class="k4">Klasa 4</span></span><h3><a href="dodawanie-i-odejmowanie/">Dodawanie i odejmowanie</a></h3>
-        <p>Składnik, suma, odjemna, odjemnik i różnica. Przylatuje Kosmita z zielonymi owcami.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=6-Dt63XVpCM" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=895d26b2#zostalo"><img src="img/owca.png" alt="">Zagraj: Ile zostało?</a></div></div>
+        <p>Składnik, suma, odjemna, odjemnik i różnica. Przylatuje Kosmita z zielonymi owcami.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=6-Dt63XVpCM" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=e442c298#zostalo"><img src="img/owca.png" alt="">Zagraj: Ile zostało?</a></div></div>
       </div>
       <div class="ep has-game" data-klasa="4">
         <div class="thumb"><img src="img/odc-07.jpg" alt="Odcinek 7: Szacowanie – miniaturka filmu" loading="lazy" width="800" height="450"><span class="dur">4:44</span></div>
         <div class="ep-body"><span class="ep-num"><b>#7</b><span class="k4">Klasa 4</span></span><h3><a href="szacowanie/">Szacowanie</a></h3>
-        <p>„Jedna… dwie… DUŻO!” Kiedy wystarczy oszacować i jak sprawdzić, czy wynik ma sens.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=5HGl8kqOalU" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=895d26b2#szacowanie"><img src="img/owca.png" alt="">Zagraj: Ile owiec?</a></div></div>
+        <p>„Jedna… dwie… DUŻO!” Kiedy wystarczy oszacować i jak sprawdzić, czy wynik ma sens.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=5HGl8kqOalU" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=e442c298#szacowanie"><img src="img/owca.png" alt="">Zagraj: Ile owiec?</a></div></div>
       </div>
       <div class="ep has-game" data-klasa="4">
         <div class="thumb"><img src="img/odc-08.jpg" alt="Odcinek 8: Sprytne dodawanie – miniaturka filmu" loading="lazy" width="800" height="450"><span class="dur">4:46</span></div>
         <div class="ep-body"><span class="ep-num"><b>#8</b><span class="k4">Klasa 4</span></span><h3><a href="sprytne-dodawanie/">Sprytne dodawanie</a></h3>
-        <p>Dziesięć palców kontra osiem. Dodawanie w pamięci: kolejność, pełne dziesiątki i przekładanie.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=fP3Fg6p8jWc" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=895d26b2#pary"><img src="img/owca.png" alt="">Zagraj: Okrągłe pary</a></div></div>
+        <p>Dziesięć palców kontra osiem. Dodawanie w pamięci: kolejność, pełne dziesiątki i przekładanie.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=fP3Fg6p8jWc" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=e442c298#pary"><img src="img/owca.png" alt="">Zagraj: Okrągłe pary</a></div></div>
       </div>
       <div class="ep has-game" data-klasa="4">
         <div class="thumb"><img src="img/odc-09.jpg" alt="Odcinek 9: Wielka powtórka – miniaturka filmu" loading="lazy" width="800" height="450"><span class="dur">4:34</span></div>
         <div class="ep-body"><span class="ep-num"><b>#9</b><span class="k4">Klasa 4</span></span><h3><a href="powtorka-klasa-4/">Wielka powtórka</a></h3>
-        <p>Kosmiczny egzamin z ośmiu pytań. Powtarzamy wszystko o liczbach naturalnych i działaniach. Czy Grok zda?</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=qswL8UbfW60" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=895d26b2#final"><img src="img/owca.png" alt="">Zagraj: Wielka powtórka</a></div></div>
+        <p>Kosmiczny egzamin z ośmiu pytań. Powtarzamy wszystko o liczbach naturalnych i działaniach. Czy Grok zda?</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=qswL8UbfW60" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=e442c298#final"><img src="img/owca.png" alt="">Zagraj: Wielka powtórka</a></div></div>
       </div>
       <div class="ep has-game" data-klasa="4">
         <div class="thumb"><img src="img/odc-10.jpg" alt="Odcinek 10: Zadania tekstowe – miniaturka filmu" loading="lazy" width="800" height="450"><span class="dur">4:24</span></div>
         <div class="ep-body"><span class="ep-num"><b>#10</b><span class="k4">Klasa 4</span></span><h3><a href="zadania-tekstowe/">Zadania tekstowe</a></h3>
-        <p>Ile lat ma pasterz? Zadania tekstowe w trzech krokach: dane, obliczenia i odpowiedź pełnym zdaniem.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=uovow-ytGzM" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=895d26b2#zadania"><img src="img/owca.png" alt="">Zagraj: Ile lat ma pasterz?</a></div></div>
+        <p>Ile lat ma pasterz? Zadania tekstowe w trzech krokach: dane, obliczenia i odpowiedź pełnym zdaniem.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=uovow-ytGzM" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=e442c298#zadania"><img src="img/owca.png" alt="">Zagraj: Ile lat ma pasterz?</a></div></div>
       </div>
       <div class="ep has-game" data-klasa="5">
         <div class="thumb"><img src="img/odc-11.jpg" alt="Odcinek 11: Trójkąty – miniaturka filmu" loading="lazy" width="800" height="450"><span class="dur">4:55</span></div>
         <div class="ep-body"><span class="ep-num"><b>#11</b><span class="k5">Klasa 5</span></span><h3><a href="trojkaty/">Trójkąty</a></h3>
-        <p>Zagroda z trzech desek, przez którą ucieka Beata. Kiedy powstanie trójkąt, suma kątów i rodzaje trójkątów.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=AVuYOJIyyMI" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=895d26b2#trojkaty"><img src="img/owca.png" alt="">Zagraj: Trójkątna zagroda</a></div></div>
+        <p>Zagroda z trzech desek, przez którą ucieka Beata. Kiedy powstanie trójkąt, suma kątów i rodzaje trójkątów.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=AVuYOJIyyMI" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=e442c298#trojkaty"><img src="img/owca.png" alt="">Zagraj: Trójkątna zagroda</a></div></div>
       </div>
       <div class="ep has-game" data-klasa="4">
         <div class="thumb"><img src="img/odc-12.jpg" alt="Odcinek 12: Sprytne odejmowanie – miniaturka filmu" loading="lazy" width="800" height="450"><span class="dur">4:35</span></div>
         <div class="ep-body"><span class="ep-num"><b>#12</b><span class="k4">Klasa 4</span></span><h3><a href="sprytne-odejmowanie/">Sprytne odejmowanie</a></h3>
-        <p>93 owce, a 58 idzie do rzeki. Cztery sprytne sposoby odejmowania w pamięci, bez ani jednego kamyka.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=sVpRYjTEuY0" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=895d26b2#odejmowanie"><img src="img/owca.png" alt="">Zagraj: Sprytne odejmowanie</a></div></div>
+        <p>93 owce, a 58 idzie do rzeki. Cztery sprytne sposoby odejmowania w pamięci, bez ani jednego kamyka.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=sVpRYjTEuY0" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=e442c298#odejmowanie"><img src="img/owca.png" alt="">Zagraj: Sprytne odejmowanie</a></div></div>
       </div>
       <div class="ep has-game" data-klasa="5">
         <div class="thumb"><img src="img/odc-13.jpg" alt="Odcinek 13: Własności trójkątów – miniaturka filmu" loading="lazy" width="800" height="450"><span class="dur">4:16</span></div>
         <div class="ep-body"><span class="ep-num"><b>#13</b><span class="k5">Klasa 5</span></span><h3><a href="wlasnosci-trojkatow/">Własności trójkątów</a></h3>
-        <p>Trzy deski po 3 m i żadna nie jest najdłuższa. Trójkąty równoboczne, równoramienne i różnoboczne, ich kąty i osie symetrii.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=wiijZoVs6dg" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=895d26b2#rownoramienne"><img src="img/owca.png" alt="">Zagraj: Trójkąty z kosmosu</a></div></div>
+        <p>Trzy deski po 3 m i żadna nie jest najdłuższa. Trójkąty równoboczne, równoramienne i różnoboczne, ich kąty i osie symetrii.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=wiijZoVs6dg" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=e442c298#rownoramienne"><img src="img/owca.png" alt="">Zagraj: Trójkąty z kosmosu</a></div></div>
       </div>
       <div class="ep has-game" data-klasa="4">
         <div class="thumb"><img src="img/odc-14.jpg" alt="Odcinek 14: Tabliczka mnożenia – miniaturka filmu" loading="lazy" width="800" height="450"><span class="dur">4:47</span></div>
         <div class="ep-body"><span class="ep-num"><b>#14</b><span class="k4">Klasa 4</span></span><h3><a href="tabliczka-mnozenia/">Tabliczka mnożenia</a></h3>
-        <p>Kosmita liczy od razu: cztery razy sześć, dwadzieścia cztery. Mnożenie zamiast dodawania, mnożenie przez 0 i 1, czynniki i iloczyn.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=6s-tmt0zgsY" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=895d26b2#mnozenie"><img src="img/owca.png" alt="">Zagraj: Owce w rzędach</a></div></div>
+        <p>Kosmita liczy od razu: cztery razy sześć, dwadzieścia cztery. Mnożenie zamiast dodawania, mnożenie przez 0 i 1, czynniki i iloczyn.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=6s-tmt0zgsY" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=e442c298#mnozenie"><img src="img/owca.png" alt="">Zagraj: Owce w rzędach</a></div></div>
       </div>
       <div class="ep has-game" data-klasa="4">
         <div class="thumb"><img src="img/odc-15.jpg" alt="Odcinek 15: Tabliczka dzielenia – miniaturka filmu" loading="lazy" width="800" height="450"><span class="dur">4:43</span></div>
         <div class="ep-body"><span class="ep-num"><b>#15</b><span class="k4">Klasa 4</span></span><h3><a href="tabliczka-dzielenia/">Tabliczka dzielenia</a></h3>
-        <p>24 owce i 4 zagrody. Dzielenie z pomocą tabliczki mnożenia: dzielna, dzielnik, iloraz i dlaczego przez 0 nie dzielimy.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=HP6u5QTtBAQ" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=895d26b2#dzielenie"><img src="img/owca.png" alt="">Zagraj: Dzielna owca</a></div></div>
+        <p>24 owce i 4 zagrody. Dzielenie z pomocą tabliczki mnożenia: dzielna, dzielnik, iloraz i dlaczego przez 0 nie dzielimy.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=HP6u5QTtBAQ" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=e442c298#dzielenie"><img src="img/owca.png" alt="">Zagraj: Dzielna owca</a></div></div>
       </div>
       <div class="ep has-game" data-klasa="5">
         <div class="thumb"><img src="img/odc-16.jpg" alt="Odcinek 16: Wysokość trójkąta – miniaturka filmu" loading="lazy" width="800" height="450"><span class="dur">3:44</span></div>
         <div class="ep-body"><span class="ep-num"><b>#16</b><span class="k5">Klasa 5</span></span><h3><a href="wysokosc-trojkata/">Wysokość trójkąta</a></h3>
-        <p>Deska ma 3 m, a szałas? Wysokość trójkąta: zawsze prostopadła, nie zawsze pionowa. Trzy wysokości w każdym trójkącie.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=XWtTRl0ZYgE" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=895d26b2#wysokosc"><img src="img/owca.png" alt="">Zagraj: Pion Groka</a></div></div>
+        <p>Deska ma 3 m, a szałas? Wysokość trójkąta: zawsze prostopadła, nie zawsze pionowa. Trzy wysokości w każdym trójkącie.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=XWtTRl0ZYgE" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=e442c298#wysokosc"><img src="img/owca.png" alt="">Zagraj: Pion Groka</a></div></div>
       </div>
       <div class="ep has-game" data-klasa="4">
         <div class="thumb"><img src="img/odc-17.jpg" alt="Odcinek 17: Sprytne mnożenie – miniaturka filmu" loading="lazy" width="800" height="450"><span class="dur">5:21</span></div>
         <div class="ep-body"><span class="ep-num"><b>#17</b><span class="k4">Klasa 4</span></span><h3><a href="sprytne-mnozenie/">Sprytne mnożenie</a></h3>
-        <p>12 rzędów po 6 owiec. Mnożenie przez 10, 100 i 1000, zera na końcu, dowolna kolejność i mnożenie po kawałku.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=7BR1pXLJIfM" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=895d26b2#sprytne"><img src="img/owca.png" alt="">Zagraj: Zera na końcu</a></div></div>
+        <p>12 rzędów po 6 owiec. Mnożenie przez 10, 100 i 1000, zera na końcu, dowolna kolejność i mnożenie po kawałku.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=7BR1pXLJIfM" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=e442c298#sprytne"><img src="img/owca.png" alt="">Zagraj: Zera na końcu</a></div></div>
       </div>
       <div class="ep has-game" data-klasa="4">
         <div class="thumb"><img src="img/odc-18.jpg" alt="Odcinek 18: Sprytne dzielenie – miniaturka filmu" loading="lazy" width="800" height="450"><span class="dur">5:00</span></div>
         <div class="ep-body"><span class="ep-num"><b>#18</b><span class="k4">Klasa 4</span></span><h3><a href="sprytne-dzielenie/">Sprytne dzielenie</a></h3>
-        <p>72 owce i 3 zagrody. Dzielenie przez 10, 100 i 1000, skreślanie zer w obu liczbach i dzielenie po kawałku.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=zY1Jd6aauQw" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=895d26b2#skresl"><img src="img/owca.png" alt="">Zagraj: Skreśl zera</a></div></div>
+        <p>72 owce i 3 zagrody. Dzielenie przez 10, 100 i 1000, skreślanie zer w obu liczbach i dzielenie po kawałku.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=zY1Jd6aauQw" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=e442c298#skresl"><img src="img/owca.png" alt="">Zagraj: Skreśl zera</a></div></div>
       </div>
       <div class="ep has-game" data-klasa="5">
         <div class="thumb"><img src="img/odc-19.jpg" alt="Odcinek 19: Równoległoboki – miniaturka filmu" loading="lazy" width="800" height="450"><span class="dur">4:01</span></div>
         <div class="ep-body"><span class="ep-num"><b>#19</b><span class="k5">Klasa 5</span></span><h3><a href="rownolegloboki/">Równoległoboki</a></h3>
-        <p>Zagroda Groka się przekrzywia, ale dalej jest równoległobokiem. Boki i kąty równoległoboku, romb z kartki, kwadrat i rysowanie w kratkę.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=cwVpKYGds_I" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=895d26b2#zagroda"><img src="img/owca.png" alt="">Zagraj: Krzywa zagroda</a></div></div>
+        <p>Zagroda Groka się przekrzywia, ale dalej jest równoległobokiem. Boki i kąty równoległoboku, romb z kartki, kwadrat i rysowanie w kratkę.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=cwVpKYGds_I" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=e442c298#zagroda"><img src="img/owca.png" alt="">Zagraj: Krzywa zagroda</a></div></div>
       </div>
       <div class="ep has-game" data-klasa="5">
         <div class="thumb"><img src="img/odc-20.jpg" alt="Odcinek 20: Wysokość równoległoboku – miniaturka filmu" loading="lazy" width="800" height="450"><span class="dur">3:11</span></div>
         <div class="ep-body"><span class="ep-num"><b>#20</b><span class="k5">Klasa 5</span></span><h3><a href="wysokosc-rownolegloboku/">Wysokość równoległoboku</a></h3>
-        <p>Deski furtki mają 2 m, a furtka? Wysokość równoległoboku: prostopadła do dwóch równoległych boków, do przedłużenia boku i po obróceniu kartki.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=mK2WGvtaZOI" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=895d26b2#furtka"><img src="img/owca.png" alt="">Zagraj: Furtka Groka</a></div></div>
+        <p>Deski furtki mają 2 m, a furtka? Wysokość równoległoboku: prostopadła do dwóch równoległych boków, do przedłużenia boku i po obróceniu kartki.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=mK2WGvtaZOI" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=e442c298#furtka"><img src="img/owca.png" alt="">Zagraj: Furtka Groka</a></div></div>
       </div>
       <div class="ep has-game" data-klasa="5">
         <div class="thumb"><img src="img/odc-21.jpg" alt="Odcinek 21: Trapezy – miniaturka filmu" loading="lazy" width="800" height="450"><span class="dur">3:29</span></div>
         <div class="ep-body"><span class="ep-num"><b>#21</b><span class="k5">Klasa 5</span></span><h3><a href="trapezy/">Trapezy</a></h3>
-        <p>Grok tnie deskę krzywo, a wychodzą trapezy. Podstawy i ramiona, kąty przy ramieniu, wysokość, trapez równoramienny i prostokątny.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=XSJsivgOocc" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=895d26b2#trapez"><img src="img/owca.png" alt="">Zagraj: Krzywa deska</a></div></div>
+        <p>Grok tnie deskę krzywo, a wychodzą trapezy. Podstawy i ramiona, kąty przy ramieniu, wysokość, trapez równoramienny i prostokątny.</p><div class="ep-actions"><a class="watch" href="https://www.youtube.com/watch?v=XSJsivgOocc" target="_blank" rel="noopener"><span class="play"></span>Oglądaj</a><a class="ep-game" href="gra.html?v=e442c298#trapez"><img src="img/owca.png" alt="">Zagraj: Krzywa deska</a></div></div>
       </div>
       <div class="ep trailer">
         <div class="ep-body"><span class="ep-num">Wkrótce</span><h3>Kolejne odcinki</h3>
@@ -799,7 +818,7 @@ footer .sub { margin: 0 auto 30px; color: #c7cbef }
         <ul class="facts">
           <li>Szacowanie</li><li>Oś liczbowa</li><li>Cechy podzielności</li><li>Liczby pierwsze</li><li>Sprytne dodawanie</li><li>Działa na telefonie i tablicy</li>
         </ul>
-        <a class="btn btn-main" href="gra.html?v=895d26b2"><span class="play"></span>Zagraj w Policz stado!</a>
+        <a class="btn btn-main" href="gra.html?v=e442c298"><span class="play"></span>Zagraj w Policz stado!</a>
       </div>
     </div>
   </div>
@@ -890,6 +909,5 @@ for (let i = 0; i < 46; i++) {
   st.appendChild(d);
 }
 </script>
-<script src="swieta.js"></script>
 </body>
 </html>
