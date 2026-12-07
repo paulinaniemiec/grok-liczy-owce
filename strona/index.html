@@ -126,6 +126,13 @@ html.swieta .meadow path:nth-child(1) { fill: #f3f7fc }
 html.swieta .meadow path:nth-child(2) { fill: #e3ecf6 }
 html.swieta .meadow path:nth-child(3) { fill: #fff }
 html.swieta .meadow::after { opacity: 0 }
+.choinka { display: none }
+html.swieta .choinka { display: block; width: clamp(120px, 13vw, 190px); bottom: -14px;
+  left: calc(max(1vw, 50% - 700px) + clamp(185px, 20.5vw, 285px)) }
+html.swieta .flock { left: calc(max(1vw, 50% - 700px) + clamp(185px, 20.5vw, 285px) + clamp(120px, 13vw, 190px)) }
+html.swieta .hint { left: calc(max(1vw, 50% - 700px) + clamp(185px, 20.5vw, 285px) + clamp(120px, 13vw, 190px) + 20px) }
+@media (min-width: 641px) { html.swieta .grok { width: clamp(205px, 22.7vw, 313px) } html.swieta .kosmita { width: clamp(113px, 11.9vw, 166px) } }
+@media (max-width: 640px) { html.swieta .grok { width: 147px } html.swieta .kosmita { width: 98px } html.swieta .choinka { left: 128px; width: 96px; bottom: -10px } }
 @media (prefers-reduced-motion: reduce) { html.swieta .clouds::before, html.swieta .clouds::after { animation: none } }
 .hint { position: absolute; z-index: 3; left: max(23vw, calc(50% - 380px)); bottom: 112px; font: 800 15px/1.2 var(--body); color: var(--ink);
   background: #ffffffc0; padding: 5px 12px; border-radius: 999px; rotate: -3deg }
@@ -202,6 +209,7 @@ h2 { font: 800 clamp(36px, 4.6vw, 54px)/1.05 var(--head); margin: 14px 0 12px }
 .p-beata .portrait img { max-height: 170px; margin-bottom: 26px }
 .p-kosmita .portrait { background: #c9f0b4 }
 .p-kosmita .portrait img { max-height: 210px; margin-bottom: 0 }
+html.swieta .p-kosmita .portrait img { max-height: 263px }
 .person h3 { margin: 0; font: 800 32px/1 var(--head) }
 .person .role { display: inline-block; margin: 10px 0 12px; font: 900 14px/1.2 var(--body); letter-spacing: 1px; text-transform: uppercase; padding: 6px 10px; border-radius: 7px; background: var(--ink); color: #fff }
 .person p { margin: 0; font-size: 17px; color: var(--ink-soft) }
@@ -598,6 +606,20 @@ footer .sub { margin: 0 auto 30px; color: #c7cbef }
 
   <div class="cast">
     <div class="bubble" id="bubble" aria-live="polite"></div>
+    <svg class="choinka" viewBox="0 0 220 300" aria-hidden="true">
+      <ellipse cx="110" cy="292" rx="82" ry="8" fill="#00000014"/>
+      <rect x="96" y="246" width="28" height="44" rx="4" fill="#8a5a33"/>
+      <path d="M110 128 L194 252 Q110 266 26 252 Z" fill="#2f8f4e"/>
+      <path d="M110 74 L176 178 Q110 192 44 178 Z" fill="#37a35a"/>
+      <path d="M110 26 L160 110 Q110 122 60 110 Z" fill="#43b866"/>
+      <path d="M26 252 Q110 266 194 252 L184 238 Q160 248 140 242 Q120 252 100 243 Q78 252 58 242 Q40 248 34 240 Z" fill="#fff"/>
+      <path d="M44 178 Q110 192 176 178 L166 166 Q146 176 128 169 Q110 178 92 169 Q72 176 54 167 Z" fill="#fff"/>
+      <path d="M60 110 Q110 122 160 110 L151 100 Q132 108 118 102 Q100 109 84 102 Q72 106 68 100 Z" fill="#fff"/>
+      <circle cx="78" cy="218" r="9" fill="#e8506a"/><circle cx="140" cy="226" r="9" fill="#ffd23f"/><circle cx="110" cy="200" r="8" fill="#3d9be9"/>
+      <circle cx="168" cy="236" r="7" fill="#3d9be9"/><circle cx="52" cy="236" r="7" fill="#ffd23f"/>
+      <circle cx="88" cy="150" r="8" fill="#ffd23f"/><circle cx="134" cy="156" r="8" fill="#e8506a"/><circle cx="110" cy="90" r="7" fill="#e8506a"/>
+      <path d="M110 2 l7.6 15.4 17 2.5 -12.3 12 2.9 16.9 -15.2-8 -15.2 8 2.9-16.9 -12.3-12 17-2.5Z" fill="#ffd23f" stroke="#e0a800" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
     <img class="grok" src="img/grok.png" alt="Grok, pasterz, macha na powitanie">
     <span class="hint">kliknij owcę!</span>
     <div class="flock">
