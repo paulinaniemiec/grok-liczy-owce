@@ -1332,5 +1332,76 @@
     "Trapez równoramienny ma równe ramiona i oś symetrii. Trapez prostokątny ma ramię prostopadłe do podstaw, które jest jednocześnie wysokością."
    ]
   ]
+ },
+ "22": {
+  "slug": "rodzina-czworokatow",
+  "h1": "Rodzina czworokątów: klasyfikacja i suma kątów",
+  "title": "Czworokąty – klasa 5, filmik i gra | Grok liczy owce",
+  "description": "Trapez, równoległobok, romb, prostokąt i kwadrat w jednej rodzinie. Suma kątów czworokąta 360°. Animowany filmik dla klasy 5 i darmowa gra.",
+  "lead": "Jak się dzielą czworokąty? Kosmita przywozi Grokowi kosmiczny kwadrat, a Grok od razu go upuszcza i kwadrat rozpada się na siedem kawałków tangramu. Układamy z nich różne czworokąty, a potem budujemy dla nich zagrody, jedną w drugiej: czworokąty, trapezy, równoległoboki, romby i prostokąty. Sprawdzamy, dlaczego kwadrat ma aż sześć imion, gdzie mieszka latawiec i dlaczego suma kątów każdego czworokąta to 360°.",
+  "rozdzialy": [
+   [
+    "0:00",
+    "Kosmiczny kwadrat"
+   ],
+   [
+    "0:21",
+    "Tangram"
+   ],
+   [
+    "0:43",
+    "Zagrody czworokątów"
+   ],
+   [
+    "1:20",
+    "Kwadrat ma sześć imion"
+   ],
+   [
+    "1:54",
+    "Suma kątów czworokąta"
+   ],
+   [
+    "2:38",
+    "Zagadka 1: czwarty kąt"
+   ],
+   [
+    "3:18",
+    "Zagadka 2: które zdanie jest fałszywe?"
+   ],
+   [
+    "3:45",
+    "Dobranoc"
+   ]
+  ],
+  "pamietaj": [
+   "Trapez to czworokąt, który ma przynajmniej jedną parę boków równoległych.",
+   "Równoległobok ma dwie pary boków równoległych, więc każdy równoległobok jest trapezem.",
+   "Romb to równoległobok, który ma wszystkie boki równe. Prostokąt to równoległobok, który ma wszystkie kąty proste.",
+   "Kwadrat jest i rombem, i prostokątem. Ale nie każdy prostokąt jest kwadratem.",
+   "Latawiec nie ma boków równoległych, więc nie jest trapezem. Jest po prostu czworokątem.",
+   "Suma kątów czworokąta wynosi 360°, bo każdy czworokąt można podzielić na dwa trójkąty."
+  ],
+  "przyklad": {
+   "pytanie": "Trzy kąty czworokąta mają 46°, 128° i 62°. Ile ma czwarty kąt?",
+   "kroki": [
+    "Suma kątów czworokąta to 360°.",
+    "46° + 128° + 62° = 236°.",
+    "360° − 236° = 124°. Czwarty kąt ma 124°."
+   ]
+  },
+  "faq": [
+   [
+    "Czy kwadrat jest prostokątem?",
+    "Tak. Kwadrat ma cztery kąty proste, więc jest prostokątem. Ma też równe boki, więc jest też rombem. Ale nie każdy prostokąt jest kwadratem."
+   ],
+   [
+    "Czy każdy równoległobok jest trapezem?",
+    "Tak. Trapez ma przynajmniej jedną parę boków równoległych, a równoległobok ma dwie, więc też jest trapezem."
+   ],
+   [
+    "Ile wynosi suma kątów czworokąta?",
+    "360°. Przekątna dzieli czworokąt na dwa trójkąty, a suma kątów każdego trójkąta to 180°."
+   ]
+  ]
  }
 }
