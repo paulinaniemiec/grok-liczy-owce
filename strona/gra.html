@@ -409,7 +409,7 @@ html { -webkit-text-size-adjust: 100% }
    ],
    "name": "Policz stado!",
    "url": "https://grokliczyowce.pl/gra.html",
-   "description": "Darmowa gra matematyczna w przeglądarce dla klas 4–5. Pastwiska: liczby naturalne, cechy podzielności, liczby pierwsze i złożone, dzielenie pisemne, oś liczbowa, dodawanie i odejmowanie, szacowanie, sprytne dodawanie, zadania tekstowe, trójkąty, sprytne odejmowanie, własności trójkątów, tabliczka mnożenia, tabliczka dzielenia, wysokość trójkąta, sprytne mnożenie, sprytne dzielenie, równoległoboki, wysokość równoległoboku, trapezy, rodzina czworokątów, wielka powtórka.",
+   "description": "Darmowa gra matematyczna w przeglądarce dla klas 4–5. Pastwiska: liczby naturalne, cechy podzielności, liczby pierwsze i złożone, dzielenie pisemne, oś liczbowa, dodawanie i odejmowanie, szacowanie, sprytne dodawanie, zadania tekstowe, trójkąty, sprytne odejmowanie, własności trójkątów, tabliczka mnożenia, tabliczka dzielenia, wysokość trójkąta, sprytne mnożenie, sprytne dzielenie, równoległoboki, wysokość równoległoboku, trapezy, rodzina czworokątów, wielki teleturniej, wielka powtórka.",
    "inLanguage": "pl",
    "isAccessibleForFree": true,
    "gamePlatform": "przeglądarka internetowa",
@@ -479,6 +479,7 @@ html { -webkit-text-size-adjust: 100% }
         <li><span class="tp-n">#15</span> <span class="tp-t"><a href="tabliczka-dzielenia/">Tabliczka dzielenia</a></span> <a class="tp-game" href="#dzielenie" title="Rozdziel owce po równo do zagród. Sprawdzaj mnożeniem, uważaj na zero i poznaj dzielną, dzielnik i iloraz.">▶ Dzielna owca</a></li>
         <li><span class="tp-n">#17</span> <span class="tp-t"><a href="sprytne-mnozenie/">Sprytne mnożenie w pamięci</a></span> <a class="tp-game" href="#sprytne" title="Mnóż sprytnie: dopisuj zera na końcu, zmieniaj kolejność i mnóż po kawałku. Uważaj na 800 · 50!">▶ Zera na końcu</a></li>
         <li><span class="tp-n">#18</span> <span class="tp-t"><a href="sprytne-dzielenie/">Sprytne dzielenie w pamięci</a></span> <a class="tp-game" href="#skresl" title="Dziel sprytnie: skreślaj zera z końca, w obu liczbach po tyle samo, a resztę dziel po kawałku. Uważaj na 4000 : 8!">▶ Skreśl zera</a></li>
+        <li><span class="tp-n">#23</span> <span class="tp-t"><a href="mnozenie-i-dzielenie-powtorka/">Mnożenie i dzielenie: powtórka przed sprawdzianem</a></span> <a class="tp-game" href="#teleturniej" title="Powtórka z mnożenia i dzielenia. Grok wciska guzik pierwszy, ale czy dobrze? Zera, po kawałku, „razy” czy „o” i superfinał z owcami.">▶ Kosmiczny teleturniej</a></li>
       </ul>
       <h3 class="tp-kl-h">Klasa 5</h3>
       <ul>
@@ -610,6 +611,7 @@ const ODCINKI = {
   20: { tytul: "Wysokość równoległoboku", url: "https://www.youtube.com/watch?v=mK2WGvtaZOI", rozdzial: "1:18", co: "Wysokość równoległoboku: definicja" },
   21: { tytul: "Trapezy", url: "https://www.youtube.com/watch?v=XSJsivgOocc", rozdzial: "0:52", co: "Trapez: podstawy i ramiona" },
   22: { tytul: "Rodzina czworokątów", url: "https://www.youtube.com/watch?v=9HzucXEoACk", rozdzial: "0:43", co: "Zagrody czworokątów" },
+  23: { tytul: "Wielki teleturniej", url: "https://www.youtube.com/watch?v=1cF11yS9S20", rozdzial: "1:29", co: "Runda 3: zera na końcu" },
 };
 function epHref(nr, chapter = true) {
   const o = ODCINKI[nr];
@@ -649,6 +651,7 @@ const PASTWISKA = [
   { key: "furtka", klasa: "5", nr: 20, color: "#0891b2", title: "Furtka Groka", ep: 20, desc: "Która kreska jest wysokością równoległoboku? Licz kratki, szukaj kąta prostego i nie myl wysokości z ukośnym bokiem!", pics: ["grok", "owca", "beata"] },
   { key: "trapez", klasa: "5", nr: 21, color: "#d97706", title: "Krzywa deska", ep: 21, desc: "Trapezy z krzywo pociętej deski: podstawy, ramiona, kąty przy ramieniu i wysokość. Równoramienny czy prostokątny?", pics: ["grok", "kosmita", "owca"] },
   { key: "czworokaty", klasa: "5", nr: 22, color: "#db2777", title: "Kosmiczny kwadrat", ep: 22, desc: "Tangram, zagrody czworokątów i sześć imion kwadratu. Ile ma czwarty kąt, skoro wszystkie razem dają 360°?", pics: ["kosmita", "grok", "beata"] },
+  { key: "teleturniej", klasa: "4", nr: 23, color: "#7c3aed", title: "Kosmiczny teleturniej", ep: 23, desc: "Powtórka z mnożenia i dzielenia. Grok wciska guzik pierwszy, ale czy dobrze? Zera, po kawałku, „razy” czy „o” i superfinał z owcami.", pics: ["kosmita", "grok", "beata"] },
   { key: "final", klasa: "45", nr: "★", color: "var(--night)", title: "Wielka powtórka", ep: 9, desc: "Wszystko naraz i na czas. Dasz radę przed snem?", pics: ["beata", "owca-spi"] },
 ];
 
@@ -742,6 +745,7 @@ function startLevel(key) {
   $("#map").hidden = true; $("#level").hidden = false; $("#end").hidden = true; document.body.classList.add("in-level");
   $("#tip").hidden = true;
   $("#beataImg").src = "img/beata.png";
+  { const h = cur.game.host || "grok", im = document.querySelector(".grok-wrap img"); im.src = `img/${h}.png`; im.alt = h === "kosmita" ? "Kosmita" : "Grok" } // kto zadaje pytania
   $("#clock").hidden = !cur.game.time;
   if (cur.game.time) startClock(cur.game.time);
   $("#cheatBtn").hidden = !cur.game.cheat;
@@ -4119,6 +4123,212 @@ const TRI_RYSUNKI = {};
       <li><b>Romb</b>: równoległobok o równych bokach. <b>Prostokąt</b>: równoległobok o kątach prostych.</li>
       <li><b>Kwadrat</b> jest i rombem, i prostokątem, więc ma 6 imion. Latawiec jest tylko czworokątem.</li>
       <li>Suma kątów czworokąta to <b>360°</b> (dwa trójkąty po 180°).</li></ul></div>`,
+    round(i) { PLAN[i]() },
+  };
+})();
+
+/* =====================================================================
+   PASTWISKO 23: KOSMICZNY TELETURNIEJ (odcinek 23, powtórka z mnożenia
+   i dzielenia, klasa 4). Kosmita zadaje pytania, Grok wciska guzik
+   i często wpada w pułapkę (23 · 0, 400 · 50, skreśla wszystkie zera,
+   3 + 2 zamiast 3 · 2, osiem lokomotyw). Na koniec superfinał.
+   ===================================================================== */
+(() => {
+  const css = `
+  .tt-board { max-width: 620px; margin: 4px auto 8px; background: #1f1a3d; color: #fff; border: 4px solid var(--ink); border-radius: 20px; padding: 12px 18px 14px; text-align: center; box-shadow: 0 6px 0 var(--ink); position: relative }
+  .tt-board::before, .tt-board::after { content: ""; position: absolute; top: 10px; width: 12px; height: 12px; border-radius: 50%; background: #ffd84d; box-shadow: 0 22px 0 #ff7ab8, 0 44px 0 #ffd84d, 0 66px 0 #ff7ab8 }
+  .tt-board::before { left: 10px } .tt-board::after { right: 10px }
+  .tt-round { font: 800 15px/1 var(--head); letter-spacing: .08em; text-transform: uppercase; color: #b6ff8a }
+  .tt-q { font: 800 clamp(30px, 6vw, 50px)/1.15 var(--head); margin: 6px 0 0 }
+  .tt-q .gap { display: inline-block; min-width: 1.4em; border-bottom: 5px solid #ffd84d; color: #ffd84d }
+  .tt-story { font: 700 clamp(18px, 3.2vw, 22px)/1.35 var(--body); margin: 6px 0 0; text-align: left }
+  .tt-hint { text-align: center; font: 800 clamp(19px, 3.4vw, 24px)/1.3 var(--head); color: var(--ink-soft); margin: 4px 0; min-height: 1.3em }
+  .tt-eq { font: 800 clamp(26px, 5vw, 40px)/1.2 var(--head); text-align: center; margin: 6px 0 }
+  .tt-eq b { color: #d6246e; border-bottom: 4px solid #d6246e }
+  .tt-train { display: block; margin: 4px auto; max-width: 100%; height: auto }
+  `;
+  document.head.insertAdjacentHTML("beforeend", `<style>${css}</style>`);
+  const tens = k => 10 ** k;
+  const zer = n => pl(n, "zero", "zera", "zer");
+  const board = (round, inner) => `<div class="tt-board"><div class="tt-round">${round}</div>${inner}</div>`;
+  const KOSMITA = t => `<b>Kosmita:</b> ${t}`;
+
+  // 1. tabliczka mnożenia na szybko
+  function tablePad() {
+    const a = rnd(6, 9), b = rnd(3, 9), ok = a * b;
+    ui.grok(KOSMITA(`Runda pierwsza! Kto pierwszy wciśnie guzik… ${a} · ${b}?`));
+    $("#play").innerHTML = board("Runda 1 · tabliczka", `<div class="tt-q">${a} · ${b} = <span class="gap">?</span></div>`) + `<div id="pad"></div>`;
+    numPad({ el: $("#pad"), ok, max: 2,
+      onRight: () => { ui.grok(`Tak! ${a} · ${b} = ${ok}. Punkt dla ciebie!`); ui.beata("Szybciej niż Grok. Brawo.", "good") },
+      onWrong: () => ui.beata(`Bee… policz ${b} · ${a}. Wynik ten sam.`, "bad"),
+      onReveal: () => { ui.grok(`${a} · ${b} = ${ok}.`); ui.beata(pick(CHEER_UP), "bad") } });
+  }
+
+  // 2. dzielenie i sprawdzanie mnożeniem
+  function divPad() {
+    const d = rnd(3, 9), q = rnd(3, 9), N = d * q;
+    ui.grok(KOSMITA(`${N} : ${d}?`) + `<small>Dzielenie sprawdzamy mnożeniem.</small>`);
+    $("#play").innerHTML = board("Runda 1 · dzielenie", `<div class="tt-q">${N} : ${d} = <span class="gap">?</span></div>`) + `<div class="tt-hint" id="hint"></div><div id="pad"></div>`;
+    numPad({ el: $("#pad"), ok: q, max: 2,
+      onRight: () => { $("#hint").textContent = `Sprawdzenie: ${q} · ${d} = ${N}`; ui.grok(`Tak! ${N} : ${d} = ${q}, bo ${q} · ${d} = ${N}.`); ui.beata(praise(), "good") },
+      onWrong: v => { $("#hint").textContent = `Sprawdzenie: ${fmt(v)} · ${d} = ${fmt(v * d)}`; ui.beata(`Bee… ${fmt(v * d)} to nie ${N}.`, "bad") },
+      onReveal: () => { $("#hint").textContent = `Sprawdzenie: ${q} · ${d} = ${N}`; ui.grok(`${N} : ${d} = ${q}.`); ui.beata(pick(CHEER_UP), "bad") } });
+  }
+
+  // 3. jak nazywa się ta liczba?
+  function namesRound() {
+    const mul = Math.random() < .5;
+    let a, b, c, eq, ok, why;
+    if (mul) {
+      a = rnd(3, 9); b = rnd(3, 9); c = a * b;
+      const k = rnd(0, 2); ok = k === 2 ? "iloczyn" : "czynnik";
+      eq = [a, b, c].map((x, i) => i === k ? `<b>${x}</b>` : x);
+      eq = `${eq[0]} · ${eq[1]} = ${eq[2]}`;
+      why = `W mnożeniu ${a} i ${b} to czynniki, a ${c} to iloczyn.`;
+    } else {
+      b = rnd(3, 9); c = rnd(3, 9); a = b * c;
+      const k = rnd(0, 2); ok = ["dzielna", "dzielnik", "iloraz"][k];
+      eq = [a, b, c].map((x, i) => i === k ? `<b>${x}</b>` : x);
+      eq = `${eq[0]} : ${eq[1]} = ${eq[2]}`;
+      why = `W dzieleniu ${a} to dzielna, ${b} to dzielnik, a ${c} to iloraz.`;
+    }
+    ui.grok(KOSMITA("Jak nazywa się zaznaczona liczba?"));
+    $("#play").innerHTML = board("Runda 1 · nazwy", `<div class="tt-q">${eq}</div>`) + `<div class="opts" id="opts"></div>`;
+    const opts = mul ? ["czynnik", "iloczyn", "iloraz"] : ["dzielna", "dzielnik", "iloraz"];
+    choice({ el: $("#opts"), ok, opts: shuffle(opts),
+      onRight: () => { ui.grok(`Tak! ${why}`); ui.beata("Niby prawda. I nawet ładnie nazwana.", "good") },
+      onWrong: () => ui.beata(mul ? "Bee… liczby, które mnożymy, to czynniki. Wynik to iloczyn." : "Bee… dzielna : dzielnik = iloraz.", "bad"),
+      onReveal: () => { ui.grok(why); ui.beata(pick(CHEER_UP), "bad") } });
+  }
+
+  // 4. pytania podchwytliwe: razy 1, razy 0, 0 : n, n : 0
+  function trickRound() {
+    const n = rnd(12, 99), kind = rnd(0, 3);
+    const NO = "nie wolno";
+    const Q = [`${n} · 1`, `${n} · 0`, `0 : ${n}`, `${n} : 0`][kind];
+    const ok = [n, 0, 0, NO][kind];
+    const why = [`Mnożenie przez 1 nie zmienia liczby: ${n} · 1 = ${n}.`, `Mnożenie przez 0 zawsze daje 0: ${n} · 0 = 0.`, `0 podzielone przez dowolną liczbę to 0: 0 : ${n} = 0.`, "Przez zero nie wolno dzielić! Kalkulator Kosmity znowu by się zepsuł."][kind];
+    ui.grok(KOSMITA(`Runda druga: pytanie podchwytliwe! ${Q}?`) + (kind === 1 ? `<small>Grok już krzyczy: „${n}!”. Ma rację?</small>` : ""));
+    $("#play").innerHTML = board("Runda 2 · podchwytliwe", `<div class="tt-q">${Q} = <span class="gap">?</span></div>`) + `<div class="opts" id="opts"></div>`;
+    const opts = shuffle([{ v: n, t: fmt(n) }, { v: 0, t: "0" }, { v: 1, t: "1" }, { v: NO, t: "Nie wolno dzielić przez 0" }]);
+    choice({ el: $("#opts"), ok, opts,
+      onRight: () => { ui.grok(`Tak! ${why}`); ui.beata(kind === 1 ? "Zero. Jak siana w tym studiu." : kind === 3 ? "Kalkulator uratowany." : praise(), "good") },
+      onWrong: v => ui.beata(v === NO ? "Bee… tu nikt nie dzieli przez zero." : kind === 3 ? "Bee… a przez co tu dzielimy?" : kind === 0 ? "Bee… razy 1 nic się nie zmienia." : "Bee… gdzie tu jest zero?", "bad"),
+      onReveal: () => { ui.grok(why); ui.beata(pick(CHEER_UP), "bad") } });
+  }
+
+  // 5. pułapka 400 · 50: mnożymy bez zer i dopisujemy WSZYSTKIE zera
+  function mulZeros() {
+    const [a, b] = pick([[4, 5], [2, 5], [6, 5], [8, 5], [5, 4], [5, 6], [5, 2], [5, 8]]);
+    const i = rnd(1, 2), j = rnd(1, 2), A = a * tens(i), B = b * tens(j), ok = A * B;
+    const grok = a * b * tens(i + j) / 10;
+    ui.grok(KOSMITA(`Runda trzecia: zera! ${fmt(A)} · ${fmt(B)}?`) + `<small>Grok: „${a} · ${b} = ${a * b}, i ${i + j} ${zer(i + j)}… ${fmt(grok)}!”</small>`);
+    $("#play").innerHTML = board("Runda 3 · zera", `<div class="tt-q">${fmt(A)} · ${fmt(B)} = <span class="gap">?</span></div>`) + `<div class="tt-hint" id="hint"></div><div class="opts" id="opts"></div>`;
+    const why = `${a} · ${b} = ${a * b}, a potem dopisujemy wszystkie zera z obu liczb (${i + j}): ${fmt(ok)}.`;
+    choice({ el: $("#opts"), ok, opts: shuffle([ok, grok, ok * 10]),
+      onRight: () => { $("#hint").textContent = `${a} · ${b} = ${a * b} → ${fmt(ok)}`; ui.grok(`Tak! Pułapka ominięta. ${why} Zero z ${a * b} to osobne zero.`); ui.beata("Zer nie wolno gubić. Ani siana.", "good") },
+      onWrong: v => ui.beata(+v === grok ? `Bee… jak Grok! ${a * b} ma swoje zero, a do tego są jeszcze zera z obu liczb.` : "Bee… policz, ile zer mają obie liczby razem.", "bad"),
+      onReveal: () => { $("#hint").textContent = `${a} · ${b} = ${a * b} → ${fmt(ok)}`; ui.grok(why); ui.beata(pick(CHEER_UP), "bad") } });
+  }
+
+  // 6. dzielenie z zerami: w obu liczbach skreślamy TYLE SAMO zer
+  function divZeros() {
+    let d, q; do { d = rnd(3, 9); q = rnd(2, 9) } while ((d * q) % 10 === 0);
+    const m = 3, j = rnd(1, 2), N = d * q * tens(m), D = d * tens(j), ok = q * tens(m - j);
+    ui.grok(KOSMITA(`${fmt(N)} : ${fmt(D)}?`) + `<small>Grok: „Skreślam wszystkie zera! ${d * q} : ${d} = ${q}!” A ile naprawdę?</small>`);
+    $("#play").innerHTML = board("Runda 3 · zera", `<div class="tt-q">${fmt(N)} : ${fmt(D)} = <span class="gap">?</span></div>`) + `<div class="tt-hint" id="hint"></div><div id="pad"></div>`;
+    const step = `${fmt(N / tens(j))} : ${d}`;
+    const why = `W obu liczbach skreślamy tyle samo zer, czyli po ${j === 1 ? "jednym" : "dwa"}: ${step} = ${fmt(ok)}.`;
+    numPad({ el: $("#pad"), ok, max: 5,
+      onRight: () => { $("#hint").textContent = `${fmt(N)} : ${fmt(D)} = ${step} = ${fmt(ok)}`; ui.grok(`Tak! ${why}`); ui.beata("Po tyle samo z każdej strony. Uczciwie.", "good") },
+      onWrong: v => { $("#hint").textContent = `${fmt(D)} ma ${j === 1 ? "jedno zero" : "dwa zera"}`; ui.beata(v === q ? "Bee… jak Grok! Skreślił więcej zer w dzielnej niż w dzielniku." : "Bee… skreśl tyle zer, ile ma dzielnik.", "bad") },
+      onReveal: () => { $("#hint").textContent = `${fmt(N)} : ${fmt(D)} = ${step} = ${fmt(ok)}`; ui.grok(why); ui.beata(pick(CHEER_UP), "bad") } });
+  }
+
+  // 7. po kawałku: 3 · 14 albo 87 : 3
+  function piecePad() {
+    if (Math.random() < .5) {
+      const a = rnd(3, 8), t = rnd(1, 4), u = rnd(2, 9), b = 10 * t + u, ok = a * b;
+      ui.grok(KOSMITA(`Runda czwarta: po kawałku! ${a} · ${b}?`) + `<small>Grok: „Idę po kamyki!” Kosmita: „Nie ma czasu!”</small>`);
+      $("#play").innerHTML = board("Runda 4 · po kawałku", `<div class="tt-q">${a} · ${b} = <span class="gap">?</span></div>`) + `<div class="tt-hint" id="hint">${b} = ${10 * t} + ${u}</div><div id="pad"></div>`;
+      const why = `${a} · ${10 * t} = ${a * 10 * t}, ${a} · ${u} = ${a * u}. Razem ${ok}.`;
+      numPad({ el: $("#pad"), ok, max: 3,
+        onRight: () => { $("#hint").textContent = why; ui.grok(`Tak! ${why} Bez kamyków!`); ui.beata(praise(), "good") },
+        onWrong: () => ui.beata(`Bee… najpierw ${a} · ${10 * t}, potem ${a} · ${u} i dodaj.`, "bad"),
+        onReveal: () => { $("#hint").textContent = why; ui.grok(why); ui.beata(pick(CHEER_UP), "bad") } });
+    } else {
+      let d, q; do { d = rnd(3, 6); q = rnd(13, 29) } while (q % 10 === 0 || d * q > 99 || d * q < 40);
+      const N = d * q, A = d * 10 * Math.floor(q / 10), B = N - A;
+      ui.grok(KOSMITA(`${N} : ${d}?`) + `<small>Rozłóż ${N} na kawałki, które łatwo dzielą się przez ${d}.</small>`);
+      $("#play").innerHTML = board("Runda 4 · po kawałku", `<div class="tt-q">${N} : ${d} = <span class="gap">?</span></div>`) + `<div class="tt-hint" id="hint">${N} = ${A} + ${B}</div><div id="pad"></div>`;
+      const why = `${A} : ${d} = ${A / d}, ${B} : ${d} = ${B / d}. Razem ${q}.`;
+      numPad({ el: $("#pad"), ok: q, max: 2,
+        onRight: () => { $("#hint").textContent = why; ui.grok(`Tak! ${why}`); ui.beata("Ja to policzyłam w filmie. Ale ty też ładnie.", "good") },
+        onWrong: () => ui.beata(`Bee… ${A} : ${d} i ${B} : ${d}, a potem dodaj.`, "bad"),
+        onReveal: () => { $("#hint").textContent = why; ui.grok(why); ui.beata(pick(CHEER_UP), "bad") } });
+    }
+  }
+
+  // 8. „razy więcej” czy „o więcej”? Czytaj pytanie do końca!
+  function moreRound() {
+    const a = rnd(2, 6), k = rnd(2, 4), times = Math.random() < .5, both = Math.random() < .5;
+    const ev = times ? a * k : a + k, ok = both ? a + ev : ev;
+    const kw = times ? `${k} razy więcej` : `o ${k} więcej`;
+    const snop = n => pl(n, "snopek", "snopki", "snopków");
+    ui.grok(KOSMITA("Runda piąta: zadanie!") + `<small>Czytaj pytanie do końca!</small>`);
+    $("#play").innerHTML = board("Runda 5 · zadanie", `<div class="tt-story">Beata zjadła rano ${a} ${snop(a)} siana, a wieczorem <b>${kw}</b>. ${both ? "Ile snopków zjadła <b>razem</b>?" : "Ile snopków zjadła <b>wieczorem</b>?"}</div>`) + `<div class="tt-hint" id="hint"></div><div id="pad"></div>`;
+    const evTxt = times ? `${a} · ${k} = ${ev}` : `${a} + ${k} = ${ev}`;
+    const why = `„${kw}”, więc wieczorem: ${evTxt}.` + (both ? ` Razem z rankiem: ${a} + ${ev} = ${ok}.` : "");
+    numPad({ el: $("#pad"), ok, max: 2,
+      onRight: () => { $("#hint").textContent = why; ui.grok(`Tak! ${why}`); ui.beata(both ? "Rano też jadłam. Dobrze, że pamiętasz." : "Smacznego mi.", "good") },
+      onWrong: v => {
+        const alt = times ? a + k : a * k;
+        ui.beata(v === alt || v === a + alt ? (times ? "Bee… RAZY więcej, czyli mnożymy!" : "Bee… O więcej, czyli dodajemy!") : both && v === ev ? "Bee… to tylko wieczór. A rano też jadłam!" : "Bee… przeczytaj jeszcze raz.", "bad");
+      },
+      onReveal: () => { $("#hint").textContent = why; ui.grok(why); ui.beata(pick(CHEER_UP), "bad") } });
+  }
+
+  // 9. kosmiczny pociąg: jedna lokomotywa, n wagonów
+  function trainRound() {
+    const L = pick([12, 15, 18, 25]), n = rnd(4, 8), w = pick([10, 15, 20]), ok = L + n * w;
+    const car = (x, wd, fill) => `<rect x="${x}" y="20" width="${wd}" height="40" rx="6" fill="${fill}" stroke="#2b2340" stroke-width="3" /><circle cx="${x + 10}" cy="64" r="7" fill="#2b2340" /><circle cx="${x + wd - 10}" cy="64" r="7" fill="#2b2340" />`;
+    let s = car(4, 56, "#7cd36b") + `<rect x="36" y="6" width="16" height="16" fill="#7cd36b" stroke="#2b2340" stroke-width="3" />`;
+    for (let i = 0; i < n; i++) s += car(66 + i * 52, 46, "#c9a7e8");
+    const W = 70 + n * 52;
+    ui.grok(KOSMITA(`Mój kosmiczny pociąg: lokomotywa ma ${L} m, a każdy z ${n} wagonów ${w} m. Jak długi jest pociąg?`) + `<small>Grok: „${L} + ${w}, razy ${n}…” Hmm.</small>`);
+    $("#play").innerHTML = board("Runda 6 · pociąg", `<svg class="tt-train" width="${W}" height="76" viewBox="0 0 ${W} 76" style="background:#fff;border-radius:10px">${s}</svg><div class="tt-story" style="text-align:center">lokomotywa ${L} m · ${n} ${pl(n, "wagon", "wagony", "wagonów")} po ${w} m</div>`) + `<div class="tt-hint" id="hint"></div><div id="pad"></div>`;
+    const why = `${n} · ${w} = ${n * w} m wagonów i ${L} m jednej lokomotywy. Razem ${ok} m.`;
+    numPad({ el: $("#pad"), ok, unit: "m", max: 3,
+      onRight: () => { $("#hint").textContent = `${n} · ${w} + ${L} = ${ok} m`; ui.grok(`Tak! ${why}`); ui.beata("Jedna lokomotywa. Tak jak trzeba.", "good") },
+      onWrong: v => { ui.beata(v === (L + w) * n ? `Bee… jak Grok! Ten pociąg ma ${n} ${pl(n, "lokomotywę", "lokomotywy", "lokomotyw")}. A powinien mieć jedną.` : `Bee… najpierw ${n} wagonów po ${w} m, potem dodaj lokomotywę.`, "bad") },
+      onReveal: () => { $("#hint").textContent = `${n} · ${w} + ${L} = ${ok} m`; ui.grok(why); ui.beata(pick(CHEER_UP), "bad") } });
+  }
+
+  // 10. superfinał: N owiec, a po 4 snopki, b po 3, reszta po 2
+  function finalRound() {
+    const N = rnd(40, 70), a = rnd(6, 13), b = rnd(5, 9), r = N - a - b, ok = a * 4 + b * 3 + r * 2;
+    ui.grok(KOSMITA("Superfinał!") + `<small>Policz krok po kroku. Możesz pisać na kartce.</small>`);
+    $("#play").innerHTML = board("Superfinał", `<div class="tt-story">Na łące pasie się ${N} ${owiec(N)}. ${a} owiec zjada po 4 snopki, ${b} owiec po 3, a pozostałe po 2. Ile snopków potrzeba?</div>`) + `<div class="tt-hint" id="hint"></div><div id="pad"></div>`;
+    const steps = [`${a} · 4 = ${a * 4}`, `${b} · 3 = ${b * 3}`, `pozostałe: ${N} − ${a} − ${b} = ${r}, ${r} · 2 = ${r * 2}`];
+    const why = `${steps.join(", ")}. Razem ${a * 4} + ${b * 3} + ${r * 2} = ${ok}.`;
+    let shown = 0;
+    numPad({ el: $("#pad"), ok, max: 3, tries: 4,
+      onRight: () => { $("#hint").textContent = `${a * 4} + ${b * 3} + ${r * 2} = ${ok}`; ui.grok(`Tak! ${why} Puchar dla ciebie!`); ui.beata("Nasypię do pucharu siana. Wreszcie nagroda, którą da się zjeść.", "good") },
+      onWrong: () => { $("#hint").textContent = steps[Math.min(shown++, 2)]; ui.beata(shown === 3 ? "Bee… ile jest pozostałych owiec? Odejmij policzone od wszystkich." : "Bee… podpowiem ci jeden krok.", "bad") },
+      onReveal: () => { $("#hint").textContent = `${a * 4} + ${b * 3} + ${r * 2} = ${ok}`; ui.grok(why); ui.beata(pick(CHEER_UP), "bad") } });
+  }
+
+  const PLAN = [tablePad, divPad, namesRound, trickRound, mulZeros, divZeros, piecePad, moreRound, trainRound, finalRound];
+  GAMES.teleturniej = {
+    rounds: PLAN.length,
+    host: "kosmita",
+    cheat: `<div class="cheat"><h4>Ściąga z odcinka 23</h4><ul>
+      <li><b>czynnik · czynnik = iloczyn</b>, <b>dzielna : dzielnik = iloraz</b>. Dzielenie sprawdzamy mnożeniem.</li>
+      <li>Razy 1 liczba się nie zmienia, razy 0 daje 0, 0 : 7 = 0. <b>Przez 0 nie wolno dzielić!</b></li>
+      <li>Mnożenie z zerami: mnożymy bez zer i dopisujemy <b>wszystkie</b> zera z obu liczb: 400 · 50 = 20 000.</li>
+      <li>Dzielenie z zerami: w obu liczbach skreślamy <b>tyle samo</b> zer: 21 000 : 300 = 210 : 3 = 70.</li>
+      <li>Po kawałku: 3 · 14 = 30 + 12 = 42, 87 : 3 = 60 : 3 + 27 : 3 = 29.</li>
+      <li>„Razy więcej”: mnożymy. „O więcej”: dodajemy. Czytaj pytanie do końca!</li></ul></div>`,
     round(i) { PLAN[i]() },
   };
 })();
