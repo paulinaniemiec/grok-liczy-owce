@@ -1403,5 +1403,80 @@
     "360°. Przekątna dzieli czworokąt na dwa trójkąty, a suma kątów każdego trójkąta to 180°."
    ]
   ]
+ },
+ "23": {
+  "slug": "mnozenie-i-dzielenie-powtorka",
+  "h1": "Mnożenie i dzielenie: powtórka przed sprawdzianem",
+  "title": "Mnożenie i dzielenie – powtórka, klasa 4 | Grok liczy owce",
+  "description": "Powtórka przed sprawdzianem z mnożenia i dzielenia: nazwy, zero i jeden, liczby z zerami, po kawałku i zadania z pułapkami. Filmik dla klasy 4 i gra.",
+  "lead": "Jak powtórzyć mnożenie i dzielenie przed sprawdzianem? Kosmita prowadzi Kosmiczny Teleturniej, a o kosmiczny puchar walczą Grok i owca Beata. W sześciu rundach i superfinale powtarzamy cały dział: tabliczkę mnożenia, czynniki, iloczyn, dzielną, dzielnik i iloraz, mnożenie przez 0 i 1, dlaczego nie dzielimy przez zero, liczby z zerami na końcu i liczenie po kawałku. Do tego zadania tekstowe z pułapkami: „razy więcej” czy „o więcej” i pociąg, który ma tylko jedną lokomotywę.",
+  "rozdzialy": [
+   [
+    "0:00",
+    "Kosmiczny Teleturniej"
+   ],
+   [
+    "0:26",
+    "Runda 1: tabliczka i nazwy"
+   ],
+   [
+    "1:00",
+    "Runda 2: razy 1, razy 0, dzielenie przez 0"
+   ],
+   [
+    "1:29",
+    "Runda 3: zera na końcu"
+   ],
+   [
+    "2:13",
+    "Runda 4: po kawałku"
+   ],
+   [
+    "2:37",
+    "Runda 5: razy więcej czy o więcej?"
+   ],
+   [
+    "3:05",
+    "Runda 6: kosmiczny pociąg"
+   ],
+   [
+    "3:39",
+    "Superfinał: 96 owiec"
+   ],
+   [
+    "4:34",
+    "Dobranoc"
+   ]
+  ],
+  "pamietaj": [
+   "czynnik · czynnik = iloczyn, dzielna : dzielnik = iloraz. Dzielenie sprawdzamy mnożeniem: 72 : 8 = 9, bo 9 · 8 = 72.",
+   "Mnożenie przez 1 nie zmienia liczby, mnożenie przez 0 daje 0, a 0 : 7 = 0. Przez 0 nie wolno dzielić!",
+   "Mnożąc liczby z zerami na końcu, mnożymy bez zer i dopisujemy wszystkie zera z obu liczb: 400 · 50 = 20 000.",
+   "Dzieląc, skreślamy w obu liczbach tyle samo zer: 21 000 : 300 = 210 : 3 = 70.",
+   "Po kawałku: 3 · 14 = 3 · 10 + 3 · 4 = 30 + 12 = 42, a 87 : 3 = 60 : 3 + 27 : 3 = 20 + 9 = 29.",
+   "„Razy więcej” to mnożymy, „o więcej” to dodajemy. Czytaj pytanie do końca!"
+  ],
+  "przyklad": {
+   "pytanie": "Na łące pasie się 96 owiec. 13 owiec zjada po 4 snopki, 9 owiec po 3, a pozostałe po 2. Ile snopków potrzeba?",
+   "kroki": [
+    "13 · 4 = 52 i 9 · 3 = 27.",
+    "Pozostałe owce: 96 − 13 − 9 = 74. One zjadają 74 · 2 = 148 snopków.",
+    "Razem: 52 + 27 + 148 = 227. Potrzeba 227 snopków."
+   ]
+  },
+  "faq": [
+   [
+    "Ile to jest 400 · 50?",
+    "20 000. Mnożymy bez zer: 4 · 5 = 20, i dopisujemy wszystkie trzy zera z obu liczb. Zero z 20 to osobne zero, więc wynik nie jest równy 2000."
+   ],
+   [
+    "Czy można dzielić przez zero?",
+    "Nie. Przez zero nie wolno dzielić. Za to 0 podzielone przez dowolną liczbę (różną od zera) daje 0, na przykład 0 : 7 = 0."
+   ],
+   [
+    "Czym się różni „2 razy więcej” od „o 2 więcej”?",
+    "„2 razy więcej” to mnożenie: 3 · 2 = 6. „O 2 więcej” to dodawanie: 3 + 2 = 5."
+   ]
+  ]
  }
 }
