@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="swieta.js"></script>
 <title>Policz stado! · darmowa gra matematyczna dla klas 4–5 · Grok liczy owce</title>
-<meta name="description" content="Darmowa gra matematyczna dla klas 4–5: 22 pastwiska z owcami, od tabliczki mnożenia po czworokąty. Bez logowania, na telefonie i tablicy interaktywnej.">
+<meta name="description" content="Darmowa gra matematyczna dla klas 4–5: 24 pastwiska z owcami, od tabliczki mnożenia po proste prostopadłe i równoległe. Bez logowania, na telefonie i tablicy interaktywnej.">
 <link rel="canonical" href="https://grokliczyowce.pl/gra.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Grok liczy owce">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:url" content="https://grokliczyowce.pl/gra.html">
 <meta property="og:title" content="Policz stado! · gra matematyczna z Grokiem i owcą Beatą">
-<meta property="og:description" content="Dwadzieścia dwa pastwiska z tematami z matematyki klas 4–5. Zbierz wszystkie gwiazdki, zanim Beata zaśnie!">
+<meta property="og:description" content="Dwadzieścia cztery pastwiska z tematami z matematyki klas 4–5. Zbierz wszystkie gwiazdki, zanim Beata zaśnie!">
 <meta property="og:image" content="https://grokliczyowce.pl/img/odc-07.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#7cc8f2">
@@ -612,6 +612,7 @@ const ODCINKI = {
   21: { tytul: "Trapezy", url: "https://www.youtube.com/watch?v=XSJsivgOocc", rozdzial: "0:52", co: "Trapez: podstawy i ramiona" },
   22: { tytul: "Rodzina czworokątów", url: "https://www.youtube.com/watch?v=9HzucXEoACk", rozdzial: "0:43", co: "Zagrody czworokątów" },
   23: { tytul: "Wielki teleturniej", url: "https://www.youtube.com/watch?v=1cF11yS9S20", rozdzial: "1:29", co: "Runda 3: zera na końcu" },
+  25: { tytul: "Punkty, odcinki i proste", url: "", rozdzial: "0:21", co: "Punkt i odcinek" },
 };
 function epHref(nr, chapter = true) {
   const o = ODCINKI[nr];
@@ -652,6 +653,7 @@ const PASTWISKA = [
   { key: "trapez", klasa: "5", nr: 21, color: "#d97706", title: "Krzywa deska", ep: 21, desc: "Trapezy z krzywo pociętej deski: podstawy, ramiona, kąty przy ramieniu i wysokość. Równoramienny czy prostokątny?", pics: ["grok", "kosmita", "owca"] },
   { key: "czworokaty", klasa: "5", nr: 22, color: "#db2777", title: "Kosmiczny kwadrat", ep: 22, desc: "Tangram, zagrody czworokątów i sześć imion kwadratu. Ile ma czwarty kąt, skoro wszystkie razem dają 360°?", pics: ["kosmita", "grok", "beata"] },
   { key: "teleturniej", klasa: "4", nr: 23, color: "#7c3aed", title: "Kosmiczny teleturniej", ep: 23, desc: "Powtórka z mnożenia i dzielenia. Grok wciska guzik pierwszy, ale czy dobrze? Zera, po kawałku, „razy” czy „o” i superfinał z owcami.", pics: ["kosmita", "grok", "beata"] },
+  { key: "proste", klasa: "4", nr: 25, color: "#059669", title: "Płot bez końca", ep: 25, desc: "Punkty, odcinki i proste. Co leży na odcinku, a co na prostej? Prostopadłe jak plus, równoległe jak równa się!", pics: ["grok", "kosmita", "beata"] },
   { key: "final", klasa: "45", nr: "★", color: "var(--night)", title: "Wielka powtórka", ep: 9, desc: "Wszystko naraz i na czas. Dasz radę przed snem?", pics: ["beata", "owca-spi"] },
 ];
 
@@ -4330,6 +4332,228 @@ const TRI_RYSUNKI = {};
       <li>Dzielenie z zerami: w obu liczbach skreślamy <b>tyle samo</b> zer: 21 000 : 300 = 210 : 3 = 70.</li>
       <li>Po kawałku: 3 · 14 = 30 + 12 = 42, 87 : 3 = 60 : 3 + 27 : 3 = 29.</li>
       <li>„Razy więcej”: mnożymy. „O więcej”: dodajemy. Czytaj pytanie do końca!</li></ul></div>`,
+    round(i) { PLAN[i]() },
+  };
+})();
+
+/* =====================================================================
+   PASTWISKO 25: PŁOT BEZ KOŃCA (odcinek 25, punkty, odcinki i proste, klasa 4)
+   Czy punkt leży na odcinku? Na prostej (także poza rysunkiem)?
+   Ile punktów leży na odcinku? Nazwy (AB = BA), przedłużanie odcinka,
+   prostopadłe / równoległe / ani jedne, ani drugie, odcinki prostopadłe
+   i równoległe w kratce, kalkulator Kosmity (+ i =), prawda czy fałsz.
+   ===================================================================== */
+(() => {
+  const css = `
+  .pp-pic { display: block; margin: 6px auto; max-width: 100%; height: auto }
+  .pp-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap }
+  .pp-row .opt { padding: 6px 8px 8px; flex-direction: column; border-radius: 20px; width: auto; height: auto }
+  .pp-row .opt svg { display: block; width: 230px; height: auto }
+  .pp-say { max-width: 600px; margin: 8px auto; background: #fff; border: 3px solid var(--ink); border-radius: 18px; padding: 12px 18px; text-align: center; font: 800 clamp(20px, 3.4vw, 26px)/1.3 var(--head) }
+  .pp-sign { font: 800 44px/1 var(--head); min-width: 90px }
+  .it { font-family: 'Times New Roman', serif; font-style: italic; font-weight: 700 }
+  @media (max-width: 600px) { .pp-row .opt svg { width: 130px } .pp-row { gap: 6px } }
+  `;
+  document.head.insertAdjacentHTML("beforeend", `<style>${css}</style>`);
+  const INK = "#2b2340", PINK = "#e83e8c", TEAL = "#1fa79a", BLUE = "#2a6fdb", OKG = "#2fae5a", GOLD = "#e0a800";
+  const U = 34;
+  const it = t => `<span class="it">${t}</span>`;
+
+  function gridSvg(w, h, inner, cls = "pp-pic", grid = true) {
+    const lines = [];
+    if (grid) {
+      for (let i = 0; i <= w; i++) lines.push(`<line x1="${i * U}" y1="0" x2="${i * U}" y2="${h * U}" />`);
+      for (let j = 0; j <= h; j++) lines.push(`<line x1="0" y1="${j * U}" x2="${w * U}" y2="${j * U}" />`);
+    }
+    return `<svg class="${cls}" width="${w * U + 40}" height="${h * U + 40}" viewBox="-20 -20 ${w * U + 40} ${h * U + 40}">
+      <rect x="0" y="0" width="${w * U}" height="${h * U}" fill="#fff" stroke="#c9c2b3" stroke-width="2" />
+      <g stroke="#e2dccf" stroke-width="1.5">${lines.join("")}</g>${inner}</svg>`;
+  }
+  const seg = (a, b, col = INK, w = 4, dash = "") => `<line x1="${a[0] * U}" y1="${a[1] * U}" x2="${b[0] * U}" y2="${b[1] * U}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" ${dash ? `stroke-dasharray="${dash}"` : ""} />`;
+  const dot = (p, col = INK) => `<circle cx="${p[0] * U}" cy="${p[1] * U}" r="6" fill="${col}" />`;
+  const letter = (p, t, dx = 0, dy = -20) => `<text x="${p[0] * U + dx}" y="${p[1] * U + dy}" text-anchor="middle" dominant-baseline="central" font-family="'Times New Roman', serif" font-style="italic" font-weight="700" font-size="24" fill="${INK}" stroke="#fff" stroke-width="5" paint-order="stroke">${t}</text>`;
+  const pt = (p, t, col = INK, dx = 0, dy = -20) => dot(p, col) + letter(p, t, dx, dy);
+  const at = (base, dir, t) => [base[0] + dir[0] * t, base[1] + dir[1] * t];
+
+  // prosta z rozmytymi końcami (fragment od a do b)
+  let gid = 0;
+  function fadeLine(a, b, col = INK) {
+    const id = "ppg" + (gid++);
+    return `<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${a[0] * U}" y1="${a[1] * U}" x2="${b[0] * U}" y2="${b[1] * U}">
+      <stop offset="0" stop-color="${col}" stop-opacity="0" /><stop offset=".12" stop-color="${col}" /><stop offset=".88" stop-color="${col}" /><stop offset="1" stop-color="${col}" stop-opacity="0" /></linearGradient></defs>
+      <line x1="${a[0] * U}" y1="${a[1] * U}" x2="${b[0] * U}" y2="${b[1] * U}" stroke="url(#${id})" stroke-width="4" stroke-linecap="round" />`;
+  }
+
+  // ukośna prosta przez punkty kratowe
+  const BASE = [1, 5], DIR = [2, -1];
+
+  // 1. czy punkt leży na odcinku?
+  function onSegRound() {
+    const a = 0, b = pick([3, 4]);
+    const kind = pick(["end", "mid", "beyond", "off"]);
+    const A = at(BASE, DIR, a), B = at(BASE, DIR, b), ok = kind === "end" || kind === "mid";
+    const endB = Math.random() < .5;
+    const tOff = rnd(1, b - 1), pOff = at(BASE, DIR, tOff);
+    const K = kind === "mid" ? at(BASE, DIR, rnd(a + 1, b - 1)) : kind === "beyond" ? at(BASE, DIR, b + 1) : [pOff[0], pOff[1] - 2];
+    const name = kind === "end" ? (endB ? "B" : "A") : "K";
+    const why = {
+      end: "Koniec odcinka też leży na odcinku!", mid: "Leży na kresce między końcami A i B.",
+      beyond: "Leży dalej, za końcem B. Odcinek kończy się w punkcie B.", off: "Nie leży na kresce odcinka.",
+    }[kind];
+    ui.grok(`Czy punkt ${it(name)} leży na odcinku ${it("AB")}?`);
+    const hl = kind === "end" ? `<circle cx="${(endB ? B : A)[0] * U}" cy="${(endB ? B : A)[1] * U}" r="14" fill="none" stroke="${PINK}" stroke-width="4" />` : pt(K, "K", PINK);
+    $("#play").innerHTML = gridSvg(11, 6, seg(A, B) + pt(A, "A", INK, -14) + pt(B, "B", INK, 14) + hl) + `<div class="opts" id="opts"></div>`;
+    choice({ el: $("#opts"), ok: ok ? "t" : "n", opts: yesNo(), tries: 1,
+      onRight: () => { ui.grok(`Tak! ${ok ? "Leży." : "Nie leży."} ${why}`); ui.beata(kind === "end" ? "Na samym końcu też się leży. Wiem coś o tym." : praise(), "good") },
+      onReveal: () => { ui.grok(`${ok ? "Leży." : "Nie leży."} ${why}`); ui.beata(pick(CHEER_UP), "bad") } });
+  }
+
+  // 2. czy punkt leży na prostej? (także na nienarysowanym kawałku)
+  function onLineRound() {
+    const A = at(BASE, DIR, 0.5), B = at(BASE, DIR, 2);
+    const kind = pick(["far", "far", "off", "between"]);
+    const K = kind === "far" ? at(BASE, DIR, 4.5) : kind === "between" ? at(BASE, DIR, 1.25) : [at(BASE, DIR, 4)[0], at(BASE, DIR, 4)[1] + 2];
+    const ok = kind !== "off";
+    ui.grok(`Czy punkt ${it("K")} leży na prostej ${it("AB")}?<small>Narysowaliśmy tylko kawałek prostej.</small>`);
+    const pic = (show) => gridSvg(11, 6, fadeLine(at(BASE, DIR, -0.4), at(BASE, DIR, 3)) + (show ? seg(at(BASE, DIR, 2.9), at(BASE, DIR, 5), INK, 3, "8 7") : "") + pt(A, "A") + pt(B, "B") + pt(K, "K", PINK));
+    $("#play").innerHTML = `<div id="ppic">${pic(false)}</div><div class="opts" id="opts"></div>`;
+    const why = kind === "far" ? "Leży na kawałku prostej, którego nie narysowaliśmy. Przedłuż ją!" : kind === "between" ? "Leży na narysowanym kawałku prostej." : "Nawet gdy przedłużymy prostą, nie trafi w punkt K.";
+    const show = () => { $("#ppic").innerHTML = pic(true) };
+    choice({ el: $("#opts"), ok: ok ? "t" : "n", opts: yesNo(), tries: 1,
+      onRight: () => { show(); ui.grok(`Tak! ${ok ? "Leży." : "Nie leży."} ${why}`); ui.beata(kind === "far" ? "Prosta nie ma końca. Grok sprawdzał osobiście." : praise(), "good") },
+      onReveal: () => { show(); ui.grok(`${ok ? "Leży." : "Nie leży."} ${why}`); ui.beata(pick(CHEER_UP), "bad") } });
+  }
+
+  // 3. ile punktów leży na odcinku? („Czy już umiem?” 1)
+  function countPad() {
+    const L = ["A", "B", "C", "D", "E", "F"];
+    const xs = []; let x = rnd(1, 2);
+    for (let i = 0; i < 6; i++) { xs.push(x); x += pick([1, 1.5, 2, 2.5]) }
+    const i0 = rnd(0, 2), i1 = rnd(i0 + 2, 5), ok = i1 - i0 + 1;
+    const W = Math.ceil(xs[5]) + 2;
+    ui.grok(`Ile z tych punktów leży na odcinku ${it(L[i0] + L[i1])}?`);
+    $("#play").innerHTML = gridSvg(W, 2, fadeLine([0, 1], [W, 1]) + xs.map((x, i) => pt([x, 1], L[i])).join("")) + `<div id="pad"></div>`;
+    numPad({ el: $("#pad"), ok, max: 1, tries: 2,
+      onRight: () => { ui.grok(`Tak! ${L.slice(i0, i1 + 1).join(", ")}. Razem z końcami.`); ui.beata("Końce też się liczą. Brawo.", "good") },
+      onWrong: v => ui.beata(v === ok - 2 ? "Bee… a końce? Punkty " + L[i0] + " i " + L[i1] + " też leżą na odcinku!" : v === 6 ? "Bee… na prostej leżą wszystkie. Ale na odcinku?" : "Bee… licz od " + L[i0] + " do " + L[i1] + ".", "bad"),
+      onReveal: () => { ui.grok(`${ok}: ${L.slice(i0, i1 + 1).join(", ")}.`); ui.beata(pick(CHEER_UP), "bad") } });
+  }
+
+  // 4. nazwy
+  function nameRound() {
+    const seg1 = Math.random() < .5;
+    ui.grok(seg1 ? `Odcinek ${it("AB")} możemy też nazwać…` : `Prostą ${it("a")} przechodzącą przez punkty ${it("A")} i ${it("B")} możemy też nazwać…`);
+    const A = at(BASE, DIR, 1), B = at(BASE, DIR, 3);
+    const pic = seg1 ? seg(A, B) + pt(A, "A") + pt(B, "B") : fadeLine(at(BASE, DIR, -0.3), at(BASE, DIR, 4.8)) + pt(A, "A") + pt(B, "B") + letter(at(BASE, DIR, 4.3), "a", 0, 22);
+    $("#play").innerHTML = gridSvg(11, 6, pic) + `<div class="opts col" id="opts"></div>`;
+    const opts = seg1
+      ? [{ v: "ok", t: `odcinek ${it("BA")}` }, { v: "a", t: `prosta ${it("AB")}` }, { v: "b", t: `odcinek ${it("a")}` }]
+      : [{ v: "ok", t: `prosta ${it("BA")}` }, { v: "a", t: `odcinek ${it("AB")}` }, { v: "b", t: `prosta ${it("A")}` }];
+    const why = seg1 ? "Odcinek AB to ten sam odcinek co BA." : "Prostą a możemy nazwać prostą AB albo prostą BA.";
+    choice({ el: $("#opts"), ok: "ok", cls: "txt", opts: shuffle(opts),
+      onRight: () => { ui.grok(`Tak! ${why}`); ui.beata(praise(), "good") },
+      onWrong: v => ui.beata(v === "a" ? (seg1 ? "Bee… prosta nie ma końców, a odcinek ma." : "Bee… odcinek ma końce, a prosta nie.") : "Bee… potrzebne są dwa punkty.", "bad"),
+      onReveal: () => { ui.grok(why); ui.beata(pick(CHEER_UP), "bad") } });
+  }
+
+  // 5. przedłużanie odcinka (zad. 7)
+  function extendRound() {
+    const ruler = (x, y, len, deg) => `<g transform="translate(${x} ${y}) rotate(${deg})"><rect x="0" y="2" width="${len}" height="26" rx="4" fill="#bfe3ff" stroke="${INK}" stroke-width="2" />${Array.from({ length: Math.floor(len / 12) }, (_, i) => `<line x1="${6 + i * 12}" y1="2" x2="${6 + i * 12}" y2="${i % 5 ? 9 : 14}" stroke="${INK}" stroke-width="1.5" />`).join("")}</g>`;
+    const good = `<svg viewBox="0 0 300 120" width="300" height="120"><rect width="300" height="120" fill="#fff" />${ruler(20, 60, 270, 0)}<line x1="30" y1="60" x2="150" y2="60" stroke="${INK}" stroke-width="5" stroke-linecap="round" /><line x1="150" y1="60" x2="280" y2="60" stroke="${PINK}" stroke-width="5" stroke-linecap="round" /></svg>`;
+    const bad = `<svg viewBox="0 0 300 120" width="300" height="120"><rect width="300" height="120" fill="#fff" />${ruler(150, 62, 150, -10)}<line x1="30" y1="60" x2="150" y2="60" stroke="${INK}" stroke-width="5" stroke-linecap="round" /><line x1="150" y1="60" x2="${150 + 130 * Math.cos(Math.PI / 18)}" y2="${60 - 130 * Math.sin(Math.PI / 18)}" stroke="${PINK}" stroke-width="5" stroke-linecap="round" /></svg>`;
+    ui.grok(`Kto dobrze przedłużył czarny odcinek?`);
+    $("#play").innerHTML = `<div class="pp-row" id="opts"></div>`;
+    const opts = shuffle([{ v: "b", t: `<b>Beata</b>${good}` }, { v: "g", t: `<b>Grok</b>${bad}` }]);
+    choice({ el: $("#opts"), ok: "b", tries: 1, opts,
+      onRight: () => { ui.grok("Tak… Beata przyłożyła linijkę wzdłuż całego odcinka. Ja tylko do końca i mi się zgięło."); ui.beata("Zgięło się. Znowu.", "good") },
+      onReveal: () => { ui.grok("Linijkę trzeba przyłożyć wzdłuż całego odcinka, a nie tylko do jego końca. U mnie się zgięło!"); ui.beata(pick(CHEER_UP), "bad") } });
+  }
+
+  // 6. prostopadłe, równoległe czy ani jedne, ani drugie?
+  function kindRound() {
+    const ok = pick(["p", "r", "x"]);
+    const th = pick([0, 15, 30, 50, 70, 100, 120, 160]);
+    const th2 = ok === "p" ? th + 90 : ok === "r" ? th : th + pick([35, 50, 130, 145]);
+    const C = [150, 100], R = 120, rad = d => d * Math.PI / 180;
+    const ln = (deg, off) => {
+      const ux = Math.cos(rad(deg)), uy = -Math.sin(rad(deg)), nx = -uy * off, ny = ux * off;
+      return `<line x1="${C[0] + nx - ux * R}" y1="${C[1] + ny - uy * R}" x2="${C[0] + nx + ux * R}" y2="${C[1] + ny + uy * R}" stroke="${INK}" stroke-width="4" stroke-linecap="round" />`;
+    };
+    const svg = `<svg class="pp-pic" width="300" height="200" viewBox="0 0 300 200"><rect width="300" height="200" rx="14" fill="#fff" stroke="#c9c2b3" stroke-width="2" />${ln(th, ok === "r" ? -32 : 0)}${ln(th2, ok === "r" ? 32 : 0)}</svg>`;
+    ui.grok(`Jakie są te proste?`);
+    $("#play").innerHTML = svg + `<div class="opts col" id="opts"></div>`;
+    const why = { p: "Przecinają się i tworzą kąt prosty, więc są prostopadłe.", r: "Nigdy się nie przetną, więc są równoległe.", x: "Przecinają się, ale nie pod kątem prostym. Są ani prostopadłe, ani równoległe." }[ok];
+    choice({ el: $("#opts"), ok, cls: "txt", opts: [{ v: "p", t: "prostopadłe" }, { v: "r", t: "równoległe" }, { v: "x", t: "ani prostopadłe, ani równoległe" }],
+      onRight: () => { ui.grok(`Tak! ${why}`); ui.beata(ok === "x" ? "Ale nie krzywe. Proste." : praise(), "good") },
+      onWrong: v => ui.beata(v === "p" ? "Bee… przyłóż ekierkę. Czy kąt jest prosty?" : v === "r" ? "Bee… te proste gdzieś się przecinają." : "Bee… przyjrzyj się jeszcze raz.", "bad"),
+      onReveal: () => { ui.grok(why); ui.beata(pick(CHEER_UP), "bad") } });
+  }
+
+  // 7–8. odcinki prostopadłe / równoległe w kratce („Czy już umiem?” 2)
+  function segsRound(want) {
+    const tr = Math.random() < .5; // zamiana x ↔ y: odcinek AB pionowy
+    const T = p => tr ? [p[1], p[0]] : p;
+    const AB = [[1, 2], [5, 2]];
+    const cands = shuffle([
+      { k: "p", s: [[7, 1], [7, 5]] },
+      { k: "r", s: [[2, 5], [5, 5]] },
+      { k: "x", s: [[1, 7.5], [4, 6.5]] },
+    ]);
+    const names = ["CD", "EF", "GH"], cols = [PINK, TEAL, BLUE];
+    let inner = seg(T(AB[0]), T(AB[1])) + pt(T(AB[0]), "A", INK, -14) + pt(T(AB[1]), "B", INK, 14);
+    cands.forEach((c, i) => { inner += seg(T(c.s[0]), T(c.s[1]), cols[i], 5) + pt(T(c.s[0]), names[i][0], cols[i], -14) + pt(T(c.s[1]), names[i][1], cols[i], 14) });
+    const [w, h] = tr ? [8, 9] : [9, 8];
+    ui.grok(want === "p" ? `Który odcinek jest prostopadły do odcinka ${it("AB")}?` : `Który odcinek jest równoległy do odcinka ${it("AB")}?`);
+    $("#play").innerHTML = gridSvg(w, h, inner) + `<div class="opts" id="opts"></div>`;
+    const okName = names[cands.findIndex(c => c.k === want)];
+    const why = want === "p" ? `Odcinek ${okName} leży na prostej prostopadłej do AB. Odcinki prostopadłe nie muszą się przecinać!` : `Odcinek ${okName} leży na prostej równoległej do AB.`;
+    choice({ el: $("#opts"), ok: want, cls: "sm", opts: cands.map((c, i) => ({ v: c.k, t: `<span class="it" style="color:${cols[i]}">${names[i]}</span>` })),
+      onRight: () => { ui.grok(`Tak! ${why}`); ui.beata(praise(), "good") },
+      onWrong: v => ui.beata(v === "x" ? "Bee… ten jest ukośny. Nie jest ani prostopadły, ani równoległy do AB." : want === "p" ? "Bee… ten jest równoległy. Szukasz kąta prostego!" : "Bee… ten jest prostopadły. Szukasz takiego, który nigdy nie przetnie AB.", "bad"),
+      onReveal: () => { ui.grok(why); ui.beata(pick(CHEER_UP), "bad") } });
+  }
+
+  // 9. kalkulator Kosmity
+  function calcRound() {
+    const p = Math.random() < .5;
+    ui.grok(`Kosmita pyta: ${p ? "proste prostopadłe" : "proste równoległe"} są jak który znak na kalkulatorze?`);
+    $("#play").innerHTML = `<div class="opts" id="opts"></div>`;
+    choice({ el: $("#opts"), ok: p ? "+" : "=", cls: "pp-sign", tries: 1, opts: shuffle([{ v: "+", t: "+" }, { v: "=", t: "=" }, { v: "×", t: "×" }]),
+      onRight: () => { ui.grok(p ? "Tak! <b>P</b>rostopadłe jak <b>p</b>lus: kreski przecinają się pod kątem prostym." : "Tak! <b>Równ</b>oległe jak <b>równ</b>a się: kreski nigdy się nie spotkają."); ui.beata(p ? praise() : "Nie spotkają się? No trudno.", "good") },
+      onReveal: () => { ui.grok(p ? "Prostopadłe jak plus." : "Równoległe jak równa się."); ui.beata(pick(CHEER_UP), "bad") } });
+  }
+
+  // 10. prawda czy fałsz
+  const FACTS = [
+    ["Prosta nie ma ani początku, ani końca.", true, "Na rysunku widzimy tylko jej kawałek."],
+    ["Odcinek ma dwa końce.", true, "Odcinek AB ma końce A i B."],
+    ["Odcinek AB i odcinek BA to dwa różne odcinki.", false, "To ten sam odcinek, tylko inaczej nazwany."],
+    ["Proste prostopadłe zawsze się przecinają.", true, "I tworzą kąt prosty."],
+    ["Odcinki prostopadłe zawsze się przecinają.", false, "Nie muszą! Wystarczy, że leżą na prostych prostopadłych."],
+    ["Proste równoległe przetną się, jeśli przedłużymy je bardzo daleko.", false, "Nigdy się nie przetną. Kosmita sprawdzał aż do swojej planety."],
+    ["Odcinki leżące na jednej prostej są równoległe.", true, "Tak mówi podręcznik!"],
+    ["Proste prostopadłe to zawsze pionowa i pozioma.", false, "Obróć kartkę: proste dalej są prostopadłe, choć są ukośne."],
+    ["Ekierką sprawdzimy, czy proste są prostopadłe.", true, "Ekierka ma kąt prosty."],
+  ];
+  function factRound() {
+    const [t, ok, why] = pick(FACTS);
+    ui.grok("Prawda czy fałsz?");
+    $("#play").innerHTML = `<div class="pp-say">${t}</div><div class="opts" id="opts"></div>`;
+    choice({ el: $("#opts"), ok: ok ? "t" : "n", opts: yesNo("Prawda", "Fałsz"), tries: 1,
+      onRight: () => { ui.grok(`Tak! ${ok ? "Prawda." : "Fałsz."} ${why}`); ui.beata(praise(), "good") },
+      onReveal: () => { ui.grok(`${ok ? "Prawda." : "Fałsz."} ${why}`); ui.beata(pick(CHEER_UP), "bad") } });
+  }
+
+  const PLAN = [onSegRound, onLineRound, countPad, nameRound, extendRound, kindRound, () => segsRound("p"), () => segsRound("r"), calcRound, factRound];
+  GAMES.proste = {
+    rounds: PLAN.length,
+    cheat: `<div class="cheat"><h4>Ściąga z odcinka 25</h4><ul>
+      <li><b>Punkt</b> oznaczamy wielką literą, np. punkt <i>A</i>.</li>
+      <li><b>Odcinek</b> <i>AB</i> ma dwa końce: <i>A</i> i <i>B</i>. To ten sam odcinek co <i>BA</i>. Końce też leżą na odcinku.</li>
+      <li><b>Prosta</b> nie ma początku ani końca. Rysujemy tylko jej kawałek. Nazwa: prosta <i>a</i> albo prosta <i>AB</i>.</li>
+      <li>Odcinek przedłużamy, przykładając linijkę <b>wzdłuż całego odcinka</b>.</li>
+      <li><b>Prostopadłe</b> (jak <b>+</b>) przecinają się pod kątem prostym. Sprawdzamy ekierką. Odcinki prostopadłe nie muszą się przecinać.</li>
+      <li><b>Równoległe</b> (jak <b>=</b>) nigdy się nie przetną. Sprawdzamy „windą”: ekierka jedzie wzdłuż linijki.</li></ul></div>`,
     round(i) { PLAN[i]() },
   };
 })();
