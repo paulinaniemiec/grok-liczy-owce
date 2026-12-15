@@ -1478,5 +1478,81 @@
     "„2 razy więcej” to mnożenie: 3 · 2 = 6. „O 2 więcej” to dodawanie: 3 + 2 = 5."
    ]
   ]
+ },
+ "25": {
+  "slug": "punkty-odcinki-proste",
+  "h1": "Punkty, odcinki i proste: prostopadłe i równoległe",
+  "title": "Punkty, odcinki i proste – klasa 4, filmik i gra | Grok liczy owce",
+  "description": "Punkt, odcinek i prosta, proste i odcinki prostopadłe oraz równoległe, sprawdzanie ekierką i przedłużanie odcinka. Animowany filmik dla klasy 4 i gra.",
+  "lead": "Czym się różni odcinek od prostej? Grok rozciąga sznurek od palika do palika, a nad łąką przelatuje Kosmita z promieniem, który nie ma końca. W filmie uczymy się rysować i nazywać punkty, odcinki i proste, sprawdzamy, które punkty leżą na odcinku, a które na prostej, i przedłużamy odcinek linijką. Poznajemy proste prostopadłe i równoległe, sprawdzamy je ekierką (sposób „winda”) i zapamiętujemy dzięki kalkulatorowi Kosmity: prostopadłe jak plus, równoległe jak równa się.",
+  "rozdzialy": [
+   [
+    "0:00",
+    "Palik, sznurek i promień Kosmity"
+   ],
+   [
+    "0:21",
+    "Punkt i odcinek"
+   ],
+   [
+    "1:02",
+    "Prosta"
+   ],
+   [
+    "1:45",
+    "Przedłużanie odcinka"
+   ],
+   [
+    "2:08",
+    "Proste prostopadłe"
+   ],
+   [
+    "2:59",
+    "Proste równoległe i winda"
+   ],
+   [
+    "3:43",
+    "Jak zapamiętać? Plus i równa się"
+   ],
+   [
+    "4:09",
+    "Zatrzymaj film!"
+   ],
+   [
+    "4:33",
+    "Dobranoc"
+   ]
+  ],
+  "pamietaj": [
+   "Punkt rysujemy jako małą kropkę i oznaczamy wielką literą, np. punkt A.",
+   "Odcinek AB ma dwa końce: A i B. Ten sam odcinek możemy nazwać BA. Końce też leżą na odcinku.",
+   "Prosta nie ma ani początku, ani końca – na rysunku widzimy tylko jej kawałek. Nazywamy ją małą literą (prosta a) albo dwoma punktami (prosta AB).",
+   "Odcinek przedłużamy, przykładając linijkę wzdłuż całego odcinka, a nie tylko do jego końca.",
+   "Proste prostopadłe przecinają się i tworzą kąt prosty – sprawdzamy to ekierką. Odcinki prostopadłe nie muszą się przecinać.",
+   "Proste równoległe nigdy się nie przetną. Sprawdzamy to ekierką przesuwaną wzdłuż linijki (sposób „winda”).",
+   "Prostopadłe jak w znaku plus (+), równoległe jak w znaku równa się (=)."
+  ],
+  "przyklad": {
+   "pytanie": "Na prostej BE leżą punkty A, B, C, D, E i F (w tej kolejności). Które z nich leżą na odcinku BE?",
+   "kroki": [
+    "Na prostej BE leżą wszystkie punkty, bo prosta nie ma końców.",
+    "Odcinek BE zaczyna się w punkcie B i kończy w punkcie E.",
+    "Na odcinku BE leżą punkty B, C, D i E. Końce odcinka też się liczą!"
+   ]
+  },
+  "faq": [
+   [
+    "Czym się różni odcinek od prostej?",
+    "Odcinek ma dwa końce, a prosta nie ma ani początku, ani końca. Na rysunku widzimy tylko kawałek prostej."
+   ],
+   [
+    "Czy odcinki prostopadłe muszą się przecinać?",
+    "Nie. Proste prostopadłe zawsze się przecinają, ale odcinki prostopadłe wystarczy, że leżą na prostych prostopadłych."
+   ],
+   [
+    "Jak zapamiętać, które proste są prostopadłe, a które równoległe?",
+    "Spójrz na kalkulator: prostopadłe jak w znaku plus, równoległe jak w znaku równa się."
+   ]
+  ]
  }
 }
